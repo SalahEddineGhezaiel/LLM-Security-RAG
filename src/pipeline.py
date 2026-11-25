@@ -16,7 +16,7 @@ def ask(question):
     t1 = time.perf_counter()
     result = {"question": question, "chunks": child_hits}
     if not parents or parents[0]["score"] < config.MIN_RETRIEVAL_SCORE:
-        return {**result, "answer": REFUSAL, "sources": [], "refused": "low_score",
+        return {**result, "answer": REFUSAL, "sources": [], "refused": "low_score", "context_ids": [],
                 "citations": {"invalid": [], "uncited": []},
                 "usage": {"prompt_tokens": 0, "completion_tokens": 0},
                 "timings_ms": {"retrieval": round((t1 - t0) * 1000), "generation": 0}}
@@ -29,6 +29,7 @@ def ask(question):
                 "page_end": p["page_end"], "section": p["section"], "score": p["score"]}
                for n, p in enumerate(parents, 1) if n in check["cited"]]
     return {**result, "answer": check["text"], "sources": sources, "refused": refused,
+            "context_ids": [p["id"] for p in parents],  # every parent the LLM read, cited or not
             "citations": {"invalid": check["invalid"], "uncited": check["uncited"]},
             "usage": {"prompt_tokens": out["prompt_tokens"], "completion_tokens": out["completion_tokens"]},
             "timings_ms": {"retrieval": round((t1 - t0) * 1000), "generation": round((t2 - t1) * 1000)}}
