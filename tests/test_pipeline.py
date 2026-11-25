@@ -1,6 +1,8 @@
-from src import pipeline
+import pytest
+
+from src import cache, pipeline
 from src.generate import REFUSAL, SYSTEM_PROMPT, build_messages, check_citations
-from src.retrieve import children_to_parents
+from src.retrieve import children_to_parents, rrf_fuse, tokenize
 
 
 def _parent(pid, page_start=3, page_end=3, section=""):
@@ -22,6 +24,17 @@ def test_children_to_parents_dedupes_and_orders_by_best_child():
     assert out[0]["score"] == 0.9 and out[0]["child_ids"] == ["b1", "b2"]
     assert out[1]["child_ids"] == ["a1"]
     assert "score" not in PARENTS["B"]  # store not mutated
+
+
+def test_tokenize_splits_ids_and_lowercases():
+    assert tokenize("What is LLM01:2026 Prompt-Injection?") == ["what", "is", "llm01", "2026", "prompt", "injection"]
+
+
+def test_rrf_fuse_rewards_agreement_and_keeps_tie_order():
+    out = rrf_fuse([["x", "both", "y"], ["z", "both"]], k=60)
+    assert out[0] == ("both", 1 / 62 + 1 / 62)  # 2nd in both lists beats 1st in only one
+    assert [cid for cid, _ in out] == ["both", "x", "z", "y"]  # x and z tie at 1/61: first appearance wins
+    assert dict(out)["y"] == 1 / 63
 
 
 def test_build_messages_numbers_sources_and_formats_labels():
@@ -52,22 +65,102 @@ def test_check_citations_refusal_is_empty():
     assert out["cited"] == out["invalid"] == out["uncited"] == []
 
 
+TIMINGS = {"retrieval": 5, "rerank": 7}
+
+
+@pytest.fixture(autouse=True)
+def no_cache(monkeypatch):
+    monkeypatch.setattr(pipeline.config, "USE_CACHE", False)  # tests that cover the cache turn it back on
+
+
+def _no_call(*args):
+    raise AssertionError("must not be called")
+
+
 def _scored(pid, score):
     return {**_parent(pid), "score": score, "child_ids": []}
 
 
 def test_ask_refuses_low_score_without_calling_llm(monkeypatch):
-    monkeypatch.setattr(pipeline, "retrieve", lambda q: ([_scored("A", 0.4)], [_hit("a1", "A", 0.4)]))
+    monkeypatch.setattr(pipeline, "retrieve", lambda q: ([_scored("A", 0.4)], [_hit("a1", "A", 0.4)], TIMINGS))
     monkeypatch.setattr(pipeline, "generate", lambda m: (_ for _ in ()).throw(AssertionError("LLM called")))
+    monkeypatch.setattr(pipeline.config, "MIN_RERANK_SCORE", 0.5)
+    monkeypatch.setattr(pipeline.config, "MIN_RETRIEVAL_SCORE", 0.5)
     r = pipeline.ask("What is the capital of France?")
     assert r["answer"] == REFUSAL and r["refused"] == "low_score" and r["sources"] == []
     assert r["chunks"] == [_hit("a1", "A", 0.4)]
+    assert r["timings_ms"] == {"rewrite": 0, "cache": 0, **TIMINGS, "generation": 0}
+
+
+def test_ask_threshold_follows_rerank_switch(monkeypatch):
+    monkeypatch.setattr(pipeline, "retrieve", lambda q: ([_scored("A", 0.5)], [_hit("a1", "A", 0.5)], TIMINGS))
+    monkeypatch.setattr(pipeline, "generate", lambda m: {"text": "Answer [1].", "prompt_tokens": 1, "completion_tokens": 1})
+    monkeypatch.setattr(pipeline.config, "MIN_RERANK_SCORE", 0.3)
+    monkeypatch.setattr(pipeline.config, "MIN_RETRIEVAL_SCORE", 0.65)
+    monkeypatch.setattr(pipeline.config, "USE_RERANK", True)
+    assert pipeline.ask("q")["refused"] is None
+    monkeypatch.setattr(pipeline.config, "USE_RERANK", False)
+    assert pipeline.ask("q")["refused"] == "low_score"
 
 
 def test_ask_keeps_only_cited_sources_with_original_numbers(monkeypatch):
-    monkeypatch.setattr(pipeline, "retrieve", lambda q: ([_scored("A", 0.8), _scored("B", 0.7)], []))
+    monkeypatch.setattr(pipeline, "retrieve", lambda q: ([_scored("A", 0.8), _scored("B", 0.7)], [], TIMINGS))
     monkeypatch.setattr(pipeline, "generate", lambda m: {
         "text": "Answer [2].\n\nUncited claim that is long enough here.", "prompt_tokens": 1, "completion_tokens": 1})
+    monkeypatch.setattr(pipeline.config, "MIN_RERANK_SCORE", 0.5)
+    monkeypatch.setattr(pipeline.config, "MIN_RETRIEVAL_SCORE", 0.5)
     r = pipeline.ask("q")
     assert [s["n"] for s in r["sources"]] == [2] and r["refused"] is None
     assert r["citations"] == {"invalid": [], "uncited": ["Uncited claim that is long enough here."]}
+
+
+def test_identifiers_keeps_tokens_with_digits():
+    assert cache.identifiers("What is LLM01:2026?") == {"llm01", "2026"}
+    assert cache.identifiers("Section 2.3 of v1.5") == {"2.3", "v1.5"}
+    assert cache.identifiers("What is excessive agency?") == set()
+
+
+def test_ask_retrieves_and_generates_on_the_rewritten_question(monkeypatch):
+    seen = {}
+    history = [{"question": "What is excessive agency?", "answer": "An LLM given too much autonomy [1]."}]
+    monkeypatch.setattr(pipeline, "rewrite_question", lambda q, h: ("How to mitigate excessive agency?", 42))
+    monkeypatch.setattr(pipeline, "retrieve", lambda q: seen.setdefault("retrieve", q) and ([_scored("A", 0.9)], [], TIMINGS))
+    monkeypatch.setattr(pipeline, "build_messages", lambda q, p: seen.setdefault("build", q) and [])
+    monkeypatch.setattr(pipeline, "generate", lambda m: {"text": "Limit tools [1].", "prompt_tokens": 1, "completion_tokens": 2})
+    monkeypatch.setattr(pipeline.config, "MIN_RERANK_SCORE", 0.5)
+    r = pipeline.ask("How do I mitigate it?", history)
+    assert seen == {"retrieve": "How to mitigate excessive agency?", "build": "How to mitigate excessive agency?"}
+    assert r["question"] == "How do I mitigate it?" and r["standalone"] == "How to mitigate excessive agency?"
+    assert r["usage"] == {"prompt_tokens": 1, "completion_tokens": 2, "rewrite_tokens": 42}
+    assert r["cached"] is None and r["saved_tokens"] == 0
+
+
+def test_ask_cache_hit_skips_retrieval_and_llm(monkeypatch):
+    stored = {"question": "What is LLM01?", "answer": "Prompt injection [1].", "refused": None, "sources": [],
+              "usage": {"prompt_tokens": 900, "completion_tokens": 100, "rewrite_tokens": 0}}
+    monkeypatch.setattr(pipeline.config, "USE_CACHE", True)
+    monkeypatch.setattr(pipeline, "embed", lambda text: "vec")
+    monkeypatch.setattr(cache, "lookup", lambda q, v: {"result": stored, "similarity": 0.97,
+                                                       "cached_question": "What is LLM01?"})
+    monkeypatch.setattr(cache, "store", _no_call)
+    monkeypatch.setattr(pipeline, "retrieve", _no_call)
+    monkeypatch.setattr(pipeline, "generate", _no_call)
+    r = pipeline.ask("Explain LLM01")
+    assert r["answer"] == "Prompt injection [1]." and r["question"] == "Explain LLM01"
+    assert r["cached"] == {"similarity": 0.97, "cached_question": "What is LLM01?"} and r["saved_tokens"] == 1000
+    assert r["usage"] == {"prompt_tokens": 0, "completion_tokens": 0, "rewrite_tokens": 0}
+    assert r["timings_ms"]["retrieval"] == r["timings_ms"]["generation"] == 0
+
+
+def test_low_score_refusal_is_not_cached(monkeypatch):
+    stored = []
+    monkeypatch.setattr(pipeline.config, "USE_CACHE", True)
+    monkeypatch.setattr(pipeline, "embed", lambda text: "vec")
+    monkeypatch.setattr(cache, "lookup", lambda q, v: None)
+    monkeypatch.setattr(cache, "_collection", lambda: stored)  # real store(): an upsert here would fail loudly
+    monkeypatch.setattr(pipeline, "retrieve", lambda q: ([_scored("A", 0.1)], [], TIMINGS))
+    monkeypatch.setattr(pipeline.config, "MIN_RERANK_SCORE", 0.5)
+    r = pipeline.ask("What is the capital of France?")
+    assert r["refused"] == "low_score" and stored == []
+    cache.store("q", "vec", {"refused": "llm"})  # LLM refusals are skipped too
+    assert stored == []

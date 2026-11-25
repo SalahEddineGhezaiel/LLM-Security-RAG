@@ -3,7 +3,7 @@ import streamlit as st
 
 from src import config
 from src.generate import source_label
-from src.pipeline import ask
+from src.pipeline import ask, min_score
 
 EXAMPLES = ["What is LLM01 prompt injection and how do I mitigate it?",
             "How can attackers poison a RAG knowledge base?",
@@ -29,6 +29,12 @@ with st.sidebar:
     st.subheader("About the corpus")
     st.markdown("\n".join(f"- {title} — pages {first}–{last}" for title, first, last in config.DOCS.values()))
     diagnostic = st.toggle("Diagnostic mode")
+    if diagnostic:
+        st.subheader("Pipeline switches")
+        # shortcut: flips process-wide config, fine for a single-user local demo; use per-session settings if deployed for many users
+        config.USE_HYBRID = st.toggle("Hybrid search (BM25 + vectors)", value=config.USE_HYBRID, key="use_hybrid")
+        config.USE_RERANK = st.toggle("Cross-encoder reranking", value=config.USE_RERANK, key="use_rerank")
+        config.USE_CACHE = st.toggle("Semantic cache", value=config.USE_CACHE, key="use_cache")
 
 
 def pages(chunk):
@@ -39,14 +45,19 @@ def pages(chunk):
 def show_diagnostics(result):
     t, u = result["timings_ms"], result["usage"]
     with st.expander("Diagnostics"):
-        for col, label, value in zip(st.columns(4), ["Retrieval", "Generation", "Prompt tokens", "Completion tokens"],
-                                     [f"{t['retrieval']} ms", f"{t['generation']} ms",
-                                      u["prompt_tokens"], u["completion_tokens"]]):
-            col.metric(label, value)
+        for col, step in zip(st.columns(5), ["rewrite", "cache", "retrieval", "rerank", "generation"]):
+            col.metric(step.capitalize(), f"{t[step]} ms")
+        for col, key in zip(st.columns(3), ["prompt_tokens", "completion_tokens", "rewrite_tokens"]):
+            col.metric(key.replace("_", " ").capitalize(), u[key])
         st.markdown("**Retrieved chunks**")
+        if result["cached"]:
+            st.caption("Chunks below are from the original answer.")
         sent = set(result["context_ids"])
-        rows = [{"rank": i, "score": round(c["score"], 2), "source": c["title"], "pages": pages(c),
-                 "section": c["section"], "parent_id": c["parent_id"],
+        # strings, so None shows as empty and a column never mixes numbers with blanks
+        blank = lambda v, fmt="{}": "" if v is None else fmt.format(v)
+        rows = [{"rank": i, "score": round(c["score"], 2), "vector rank": blank(c["vector_rank"]),
+                 "BM25 rank": blank(c["bm25_rank"]), "rerank": blank(c["rerank_score"], "{:.2f}"),
+                 "source": c["title"], "pages": pages(c), "section": c["section"],
                  "sent to LLM": "✓" if c["parent_id"] in sent else "", "text": c["text"]}
                 for i, c in enumerate(result["chunks"], 1)]
         st.dataframe(rows, hide_index=True,
@@ -59,10 +70,14 @@ def show_answer(turn):
         return
     r = turn["result"]
     st.markdown(r["answer"])
+    if r["standalone"] != r["question"]:
+        st.caption(f"🔎 Searched as: {r['standalone']}")
+    if r["cached"]:
+        st.caption(f"⚡ From cache — same meaning as “{r['cached']['cached_question']}” "
+                   f"(similarity {r['cached']['similarity']:.2f}), {r['saved_tokens']} tokens saved")
     if r["refused"] == "low_score":
-        top = r["chunks"][0]["score"] if r["chunks"] else 0
-        st.info(f"Not covered by the corpus: the best match scored {top:.2f}, below the "
-                f"{config.MIN_RETRIEVAL_SCORE} threshold, so the LLM was not called.")
+        st.info(f"Not covered by the corpus: the best match scored {r['top_score']:.2f}, below the "
+                f"{min_score()} threshold, so the LLM was not called.")
     elif r["refused"] == "llm":
         st.info("The model found no answer in the retrieved sources.")
     if r["citations"]["uncited"]:
@@ -99,7 +114,8 @@ if question:
     with st.chat_message("assistant"):
         with st.spinner("Searching the corpus…"):
             try:
-                turn = {"question": question, "result": ask(question), "error": None}
+                past = [{"question": t["question"], "answer": t["result"]["answer"]} for t in history if t["result"]]
+                turn = {"question": question, "result": ask(question, history=past), "error": None}
             except Exception as e:  # Groq rate limit, network, missing key: show it, don't crash the app
                 turn = {"question": question, "result": None, "error": str(e)}
         history.append(turn)
@@ -111,6 +127,8 @@ with st.sidebar:
     done = [t["result"] for t in history if t["result"]]
     st.metric("Questions asked", len(history))
     st.metric("LLM calls skipped", sum(r["refused"] == "low_score" for r in done))
-    st.metric("Total tokens", sum(r["usage"]["prompt_tokens"] + r["usage"]["completion_tokens"] for r in done))
+    st.metric("Cache hits", sum(bool(r["cached"]) for r in done))
+    st.metric("Tokens used", sum(sum(r["usage"].values()) for r in done))
+    st.metric("Tokens saved by cache", sum(r["saved_tokens"] for r in done))
     # a callback runs before the next rerun, so the cleared history renders at once
     st.button("Clear conversation", on_click=history.clear)

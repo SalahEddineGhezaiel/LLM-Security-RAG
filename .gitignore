@@ -8,3 +8,6 @@ __pycache__/
 
 # generated at runtime (rebuilt by ingest)
 storage/
+
+# local Claude Code preview config
+.claude/

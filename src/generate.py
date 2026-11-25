@@ -1,4 +1,4 @@
-"""Pipeline steps 7-8: context augmentation (numbered sources in the prompt) and answer generation (Groq)."""
+"""Query rewriting, then pipeline steps 7-8: context augmentation (numbered sources in the prompt) and answer generation (Groq)."""
 import os
 import re
 from functools import lru_cache
@@ -36,6 +36,25 @@ def _client():
     if not os.environ.get("GROQ_API_KEY"):
         raise RuntimeError("GROQ_API_KEY is not set: copy .env.example to .env and fill it in.")
     return Groq()
+
+
+REWRITE_PROMPT = ("Rewrite the user's latest question as a single standalone question, resolving pronouns and "
+                  "references using the conversation. If it is already standalone, return it unchanged. "
+                  "Output only the question.")
+
+
+def rewrite_question(question, history):
+    """(standalone question, tokens used). history: [{"question", "answer"}] oldest first; empty = no LLM call."""
+    if not history:
+        return question, 0
+    turns = "\n\n".join(f"User: {t['question']}\nAssistant: {t['answer'][:500]}"  # gist is enough to resolve "it"
+                        for t in history[-config.REWRITE_TURNS:])
+    resp = _client().chat.completions.create(
+        model=config.REWRITE_MODEL, temperature=0, reasoning_effort="low",
+        messages=[{"role": "system", "content": REWRITE_PROMPT},
+                  {"role": "user", "content": f"Conversation:\n{turns}\n\nLatest question: {question}"}])
+    standalone = (resp.choices[0].message.content or "").strip()
+    return standalone or question, resp.usage.prompt_tokens + resp.usage.completion_tokens
 
 
 def generate(messages):
