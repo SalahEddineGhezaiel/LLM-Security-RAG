@@ -73,7 +73,7 @@ if __name__ == "__main__":
         print(f"\n⚡ from cache (similarity {r['cached']['similarity']:.2f}, "
               f"cached question: {r['cached']['cached_question']})")
     if r["refused"] == "low_score":
-        print(f"\nrefused: best score {r['top_score']:.2f} < {min_score()} — LLM not called")
+        print(f"\nrefused: best score {r['top_score']:.2g} < {min_score()} — LLM not called")
     elif r["refused"] == "llm":
         print("\nrefused by the LLM")
     if r["citations"]["uncited"]:

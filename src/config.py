@@ -26,15 +26,19 @@ CHILD_OVERLAP = 80
 QUERY_PREFIX = "Represent this sentence for searching relevant passages: "
 # Ablation switches: read at call time (config.USE_HYBRID), so the eval can flip them at runtime.
 USE_HYBRID = True  # vector + BM25 fused with Reciprocal Rank Fusion; False = vector only
-USE_RERANK = True  # cross-encoder reorders the candidates; False = keep the fused (or vector) order
+USE_RERANK = True  # cross-encoder scores every candidate and its score drives the refusal gate (no reordering)
+# also reorder by the cross-encoder (RRF-fused with the hybrid order, or pure rerank order without hybrid).
+# Measured worse on this corpus (hit@4 92% vs 96%): kept for the ablation
+RERANK_REORDER = False
 CANDIDATES = 20  # taken from each retriever before fusion
 RRF_K = 60  # standard RRF constant: damps the gap between rank 1 and rank 2
 RERANK_MODEL = "cross-encoder/ms-marco-MiniLM-L-6-v2"
 TOP_K_CHILDREN = 8  # children kept after the final ordering, before mapping to parents
 MAX_PARENTS = 4  # distinct parents sent to the LLM
-# Below these the best chunk is too weak to answer from, so the LLM is not called. Provisional: tune in the eval phase.
-MIN_RERANK_SCORE = 0.9  # sigmoid of the cross-encoder logit, used when USE_RERANK; seed: in-corpus >= 0.97, off-topic <= 0.78
-MIN_RETRIEVAL_SCORE = 0.65  # cosine, used when not USE_RERANK
+# Below these the best chunk is too weak to answer from, so the LLM is not called. See eval/results.md.
+# sigmoid of logit -6, used when USE_RERANK: midpoint of the measured gap (unanswerable <= -8.3, answerable >= -3.5)
+MIN_RERANK_SCORE = 0.0025
+MIN_RETRIEVAL_SCORE = 0.65  # cosine fallback when not USE_RERANK
 
 # Generation (Groq). llama-3.3-70b-versatile is no longer served; gpt-oss-120b is Groq's largest general chat model.
 LLM_MODEL = "openai/gpt-oss-120b"
@@ -48,4 +52,6 @@ REWRITE_TURNS = 3  # previous turns shown to the rewriter
 # Semantic cache: a question meaning the same as one already answered (same corpus) skips retrieval and the LLM.
 USE_CACHE = True  # ablation switch, read at call time: the eval turns it off
 CACHE_DIR = ROOT / "storage" / "cache"  # outside INDEX_DIR, which ingest wipes
-CACHE_MIN_SIMILARITY = 0.95  # cosine between the two questions. Provisional: tune in the eval phase
+# cosine between the two questions. Eval: 0.93 is the lowest with zero false hits, but its margin is 0.005
+# and it gains nothing on the golden set, so 0.95 stays
+CACHE_MIN_SIMILARITY = 0.95

@@ -33,7 +33,8 @@ with st.sidebar:
         st.subheader("Pipeline switches")
         # shortcut: flips process-wide config, fine for a single-user local demo; use per-session settings if deployed for many users
         config.USE_HYBRID = st.toggle("Hybrid search (BM25 + vectors)", value=config.USE_HYBRID, key="use_hybrid")
-        config.USE_RERANK = st.toggle("Cross-encoder reranking", value=config.USE_RERANK, key="use_rerank")
+        config.USE_RERANK = st.toggle("Cross-encoder relevance gate", value=config.USE_RERANK, key="use_rerank")
+        config.RERANK_REORDER = st.toggle("Reorder by cross-encoder", value=config.RERANK_REORDER, key="rerank_reorder")
         config.USE_CACHE = st.toggle("Semantic cache", value=config.USE_CACHE, key="use_cache")
 
 
@@ -76,7 +77,7 @@ def show_answer(turn):
         st.caption(f"⚡ From cache — same meaning as “{r['cached']['cached_question']}” "
                    f"(similarity {r['cached']['similarity']:.2f}), {r['saved_tokens']} tokens saved")
     if r["refused"] == "low_score":
-        st.info(f"Not covered by the corpus: the best match scored {r['top_score']:.2f}, below the "
+        st.info(f"Not covered by the corpus: the best match scored {r['top_score']:.2g}, below the "
                 f"{min_score()} threshold, so the LLM was not called.")
     elif r["refused"] == "llm":
         st.info("The model found no answer in the retrieved sources.")
@@ -87,8 +88,7 @@ def show_answer(turn):
     if r["sources"]:
         st.markdown("**Sources**")
         for s in r["sources"]:
-            st.markdown(f"[{s['n']}] {source_label(s)} <small>· relevance {s['score']:.2f}</small>",
-                        unsafe_allow_html=True)
+            st.markdown(f"[{s['n']}] {source_label(s)}")  # scores only in Diagnostics: a small probability can be a good source
     if diagnostic:
         show_diagnostics(r)
 

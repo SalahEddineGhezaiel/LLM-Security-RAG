@@ -1,7 +1,8 @@
 """Pipeline step 6: retrieval. Vector + BM25 search over the small children, fused with Reciprocal Rank Fusion,
-reranked by a cross-encoder, then mapped to their big parents (small-to-big).
+then mapped to their big parents (small-to-big). A cross-encoder scores every candidate: its score drives the
+refusal gate, and it reorders the candidates only with RERANK_REORDER (measured worse on this corpus).
 
-USE_HYBRID / USE_RERANK are read from config on every call so the eval can flip them at runtime.
+USE_HYBRID / USE_RERANK / RERANK_REORDER are read from config on every call so the eval can flip them at runtime.
 """
 import json
 import re
@@ -96,8 +97,9 @@ def children_to_parents(child_hits, parents, max_parents=config.MAX_PARENTS):
 
 
 def retrieve(question):
-    """(parents, all candidate hits best first, timings_ms). hit["score"] is the rerank score, or cosine without it."""
-    hybrid, rerank = config.USE_HYBRID, config.USE_RERANK
+    """(parents, all candidate hits best first, timings_ms). hit["score"] is the rerank probability with USE_RERANK
+    (the refusal gate reads it), cosine without it."""
+    hybrid, rerank, reorder = config.USE_HYBRID, config.USE_RERANK, config.RERANK_REORDER
     t0 = time.perf_counter()
     c = _corpus()
     qvec = embed(config.QUERY_PREFIX + question)
@@ -118,6 +120,7 @@ def retrieve(question):
         logits = _reranker().predict([(question, with_section(h["text"], h)) for h in hits])
         for h, logit in zip(hits, logits):
             h["rerank_score"] = float(1 / (1 + np.exp(-logit)))  # this model's CrossEncoder returns raw logits
+    if rerank and reorder and hits:
         by_rerank = [h["id"] for h in sorted(hits, key=lambda h: -h["rerank_score"])]
         # the MS MARCO reranker ignores identifiers like "LLM06"; fusing with the hybrid order keeps BM25's exact matches
         final = dict(rrf_fuse([by_rerank, pool], config.RRF_K)) if hybrid else {cid: -i for i, cid in enumerate(by_rerank)}

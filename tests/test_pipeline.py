@@ -1,6 +1,10 @@
+from types import SimpleNamespace
+
+import numpy as np
 import pytest
 
 from src import cache, pipeline
+from src import retrieve as retrieve_mod
 from src.generate import REFUSAL, SYSTEM_PROMPT, build_messages, check_citations
 from src.retrieve import children_to_parents, rrf_fuse, tokenize
 
@@ -35,6 +39,24 @@ def test_rrf_fuse_rewards_agreement_and_keeps_tie_order():
     assert out[0] == ("both", 1 / 62 + 1 / 62)  # 2nd in both lists beats 1st in only one
     assert [cid for cid, _ in out] == ["both", "x", "z", "y"]  # x and z tie at 1/61: first appearance wins
     assert dict(out)["y"] == 1 / 63
+
+
+def test_retrieve_scores_with_cross_encoder_but_reorders_only_on_request(monkeypatch):
+    ids = ["a1", "b1"]  # vector order: a1 first; the fake cross-encoder prefers b1
+    corpus = {"ids": ids, "texts": ["ta", "tb"], "metas": [{"parent_id": "A"}, {"parent_id": "B"}],
+              "emb": np.eye(2, dtype=np.float32), "row": {"a1": 0, "b1": 1}}
+    monkeypatch.setattr(retrieve_mod, "_corpus", lambda: corpus)
+    monkeypatch.setattr(retrieve_mod, "embed", lambda text: np.array([1, 0], dtype=np.float32))
+    monkeypatch.setattr(retrieve_mod, "vector_search", lambda qvec, n: ids)
+    monkeypatch.setattr(retrieve_mod, "_parents", lambda: PARENTS)
+    monkeypatch.setattr(retrieve_mod, "_reranker", lambda: SimpleNamespace(predict=lambda pairs: np.array([-6.0, 2.0])))
+    monkeypatch.setattr(retrieve_mod.config, "USE_HYBRID", False)
+    monkeypatch.setattr(retrieve_mod.config, "USE_RERANK", True)
+    for reorder, order in ((False, ["A", "B"]), (True, ["B", "A"])):
+        monkeypatch.setattr(retrieve_mod.config, "RERANK_REORDER", reorder)
+        parents, hits, _ = retrieve_mod.retrieve("q")
+        assert [p["id"] for p in parents] == order
+        assert {h["id"]: h["score"] for h in hits} == pytest.approx({"a1": 1 / (1 + np.exp(6)), "b1": 1 / (1 + np.exp(-2))})
 
 
 def test_build_messages_numbers_sources_and_formats_labels():

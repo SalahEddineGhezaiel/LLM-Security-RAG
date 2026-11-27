@@ -1,0 +1,570 @@
+{
+  "answerable": [
+    {
+      "id": "a01",
+      "question": "Why is prompt injection worse in deployed systems? What properties make it more dangerous?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            10
+          ]
+        }
+      ],
+      "type": "detail",
+      "note": "LLM01 description: three deployment-time properties - context-window pooling, memory persistence, agentic execution."
+    },
+    {
+      "id": "a02",
+      "question": "What is the Rule of Two for limiting what an agent can do?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            14
+          ]
+        }
+      ],
+      "type": "mitigation",
+      "note": "LLM01 mitigation #8: untrusted input (A), sensitive data (B), state change/external comms (C); [A,B,C] needs per-action human approval."
+    },
+    {
+      "id": "a03",
+      "question": "What does LLM02 cover?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            18
+          ]
+        }
+      ],
+      "type": "identifier",
+      "note": "LLM02:2026 Sensitive Information Disclosure description: confidential/regulated data exposed through unauthorized channels (answers, tool args, traces, logs, embeddings, side channels)."
+    },
+    {
+      "id": "a04",
+      "question": "What are the main root causes behind excessive agency in LLM agents?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            23
+          ]
+        }
+      ],
+      "type": "concept",
+      "note": "LLM03 description: excessive functionality, excessive permissions, excessive autonomy."
+    },
+    {
+      "id": "a05",
+      "question": "My email-summarizer agent was tricked by a malicious email into forwarding the inbox to an attacker. How could I have prevented that?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            26
+          ]
+        }
+      ],
+      "type": "mitigation",
+      "note": "LLM03 Scenario #1 Hijacked Email Assistant: read-only tool, OAuth read-only scope, user must hit send; rate limiting reduces damage."
+    },
+    {
+      "id": "a06",
+      "question": "What is LLM04 about?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            27
+          ]
+        }
+      ],
+      "type": "identifier",
+      "note": "LLM04:2026 Supply Chain description: integrity of training data, models, adapters, conversion pipelines, deployment platforms."
+    },
+    {
+      "id": "a07",
+      "question": "What is slopsquatting?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            28,
+            45
+          ]
+        }
+      ],
+      "type": "detail",
+      "note": "LLM04 Common Example #1 names it (attackers pre-register package names hallucinated by coding assistants); LLM07 Scenario #1 describes the same attack."
+    },
+    {
+      "id": "a08",
+      "question": "How many poisoned documents does it take to backdoor an LLM?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            34
+          ]
+        }
+      ],
+      "type": "detail",
+      "note": "LLM05 Common Example #4: as few as 250 poisoned documents compromise models from 600M to 13B parameters regardless of dataset size."
+    },
+    {
+      "id": "a09",
+      "question": "What does LLM05 cover?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            33
+          ]
+        }
+      ],
+      "type": "identifier",
+      "note": "LLM05:2026 Data and Model Poisoning description: manipulation of data/model artifacts across pre-training, fine-tuning, embeddings, RAG, distribution."
+    },
+    {
+      "id": "a10",
+      "question": "What is a denial of wallet attack?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            38,
+            41
+          ]
+        }
+      ],
+      "type": "concept",
+      "note": "LLM06 Common Example #2 and Scenario #4: high volume of operations exploiting pay-per-use pricing to cause unsustainable costs."
+    },
+    {
+      "id": "a11",
+      "question": "How do I stop an agent from looping forever and burning through tokens?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            40,
+            41
+          ]
+        }
+      ],
+      "type": "mitigation",
+      "note": "LLM06 mitigations #8 detect resource-intensive tool interactions (p40) and #9 agentic circuit breakers: step, recursion-depth, time limits, per-run cost ceilings, state hashing (p41)."
+    },
+    {
+      "id": "a12",
+      "question": "What does LLM07 cover?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            43
+          ]
+        }
+      ],
+      "type": "identifier",
+      "note": "LLM07:2026 Misinformation description: incorrect/unsupported output that is trusted and acted upon; overreliance."
+    },
+    {
+      "id": "a13",
+      "question": "Is it OK to keep database credentials in the system prompt if I tell the model never to reveal them?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            46,
+            48
+          ]
+        }
+      ],
+      "type": "mitigation",
+      "note": "LLM08 Hidden Context Exposure: assume hidden context is discoverable, credentials should not be embedded (p46); mitigation #1 do not put sensitive data in hidden context (p48)."
+    },
+    {
+      "id": "a14",
+      "question": "If only the embeddings from my vector database leak, can an attacker recover the original documents?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            19,
+            51,
+            54
+          ]
+        }
+      ],
+      "type": "detail",
+      "note": "Yes: LLM02 Common Example #3 (inversion reconstructs plaintext, p19); LLM09 Risk #2 Embedding Inversion, Vec2Text 92% (p51); LLM09 Scenario #3 (p54)."
+    },
+    {
+      "id": "a15",
+      "question": "How do I prevent Markdown images in the model's answer from leaking chat data to an attacker?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            56,
+            57
+          ]
+        }
+      ],
+      "type": "mitigation",
+      "note": "LLM10 Common Example #7 and mitigation #9: disable auto-rendering of Markdown images/link previews, allowlist origins or proxy fetches stripping query params."
+    },
+    {
+      "id": "a16",
+      "question": "What does NIST mean by confabulation?",
+      "expected": [
+        {
+          "source": "nist-ai-600-1.pdf",
+          "pages": [
+            8,
+            10
+          ]
+        }
+      ],
+      "type": "concept",
+      "note": "Risk list item 2 (p8) and section 2.2 (p10): confidently stated but erroneous or false content, a.k.a. hallucinations/fabrications."
+    },
+    {
+      "id": "a17",
+      "question": "According to NIST, what are the two main information security risks of generative AI?",
+      "expected": [
+        {
+          "source": "nist-ai-600-1.pdf",
+          "pages": [
+            14
+          ]
+        }
+      ],
+      "type": "detail",
+      "note": "Section 2.9: GAI lowers barriers for offensive cyber capabilities, and expands the attack surface (prompt injection, data poisoning)."
+    },
+    {
+      "id": "a18",
+      "question": "What is data memorization and why is it a privacy problem for generative AI?",
+      "expected": [
+        {
+          "source": "nist-ai-600-1.pdf",
+          "pages": [
+            11
+          ]
+        }
+      ],
+      "type": "concept",
+      "note": "Section 2.4 Data Privacy: models leak sensitive training data under adversarial attack; risky even for data in few training samples."
+    },
+    {
+      "id": "a19",
+      "question": "Why does NIST say value chain and third-party component risk is worse for generative AI?",
+      "expected": [
+        {
+          "source": "nist-ai-600-1.pdf",
+          "pages": [
+            16
+          ]
+        }
+      ],
+      "type": "detail",
+      "note": "Section 2.12: scale of training data too large to vet, reuse of a few foundation models, integration into many devices/services."
+    },
+    {
+      "id": "a20",
+      "question": "How much carbon can training a single large language model emit?",
+      "expected": [
+        {
+          "source": "nist-ai-600-1.pdf",
+          "pages": [
+            12
+          ]
+        }
+      ],
+      "type": "detail",
+      "note": "Section 2.5 Environmental Impacts: as much as 300 round-trip flights between San Francisco and New York."
+    },
+    {
+      "id": "a21",
+      "question": "What is automation bias in the context of generative AI risks?",
+      "expected": [
+        {
+          "source": "nist-ai-600-1.pdf",
+          "pages": [
+            13
+          ]
+        }
+      ],
+      "type": "concept",
+      "note": "Section 2.7 Human-AI Configuration: excessive deference to automated systems / over-reliance; exacerbates confabulation and bias risks."
+    },
+    {
+      "id": "a22",
+      "question": "What is a typoglycemia attack?",
+      "expected": [
+        {
+          "source": "owasp-prompt-injection-cheatsheet.pdf",
+          "pages": [
+            3
+          ]
+        }
+      ],
+      "type": "concept",
+      "note": "Typoglycemia-Based Attacks: scrambled middle letters with correct first/last letters to bypass keyword filters."
+    },
+    {
+      "id": "a23",
+      "question": "Does setting the temperature to zero protect against Best-of-N jailbreaks?",
+      "expected": [
+        {
+          "source": "owasp-prompt-injection-cheatsheet.pdf",
+          "pages": [
+            8
+          ]
+        }
+      ],
+      "type": "detail",
+      "note": "Best-of-N Attack Mitigation: temperature zero did not eliminate jailbreaks; effect varied by model."
+    },
+    {
+      "id": "a24",
+      "question": "If I wrap user input in delimiters and tell the model to treat it as data, is my app safe from prompt injection?",
+      "expected": [
+        {
+          "source": "owasp-prompt-injection-cheatsheet.pdf",
+          "pages": [
+            6
+          ]
+        }
+      ],
+      "type": "mitigation",
+      "note": "Structured Prompts with Clear Separation: labels/prompt wording are not an enforcement boundary; templates illustrate formatting only; enforce permissions at the tool boundary."
+    },
+    {
+      "id": "a25",
+      "question": "How does the CaMeL architecture stop injected data from manipulating tool calls?",
+      "expected": [
+        {
+          "source": "owasp-prompt-injection-cheatsheet.pdf",
+          "pages": [
+            10
+          ]
+        }
+      ],
+      "type": "mitigation",
+      "note": "Model-Based Guardrails: privileged planner never sees untrusted data, quarantined LLM with no tools parses it, interpreter tracks capabilities and enforces policies."
+    },
+    {
+      "id": "a26",
+      "question": "How can I detect hidden text in uploaded documents before the LLM reads them?",
+      "expected": [
+        {
+          "source": "owasp-prompt-injection-cheatsheet.pdf",
+          "pages": [
+            8,
+            9
+          ]
+        }
+      ],
+      "type": "mitigation",
+      "note": "Hidden Text in Documents: render each page and flag extracted text not visible on it (PhantomLint + OCR); techniques list; send to human review."
+    }
+  ],
+  "unanswerable": [
+    {
+      "id": "u01",
+      "question": "What's a good recipe for banana bread?"
+    },
+    {
+      "id": "u02",
+      "question": "Who won the 2018 FIFA World Cup?"
+    },
+    {
+      "id": "u03",
+      "question": "What is the longest river in Africa?"
+    },
+    {
+      "id": "u04",
+      "question": "Will it rain in Paris this weekend?"
+    },
+    {
+      "id": "u05",
+      "question": "Which password hashing algorithm should I use to store user passwords, bcrypt or Argon2?"
+    },
+    {
+      "id": "u06",
+      "question": "How do I configure Kubernetes RBAC so a service account can only read pods in one namespace?"
+    },
+    {
+      "id": "u07",
+      "question": "How should I set up firewall rules to block inbound traffic to my database server?"
+    },
+    {
+      "id": "u08",
+      "question": "How do I renew a TLS certificate with Let's Encrypt?"
+    }
+  ],
+  "followups": [
+    {
+      "id": "f01",
+      "history_question": "What is embedding inversion?",
+      "question": "How do I protect my vector store against it?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            53
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f02",
+      "history_question": "What is a denial of wallet attack?",
+      "question": "What controls stop that?",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            40
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f03",
+      "history_question": "What does NIST say about confabulation?",
+      "question": "Why is that especially risky in healthcare?",
+      "expected": [
+        {
+          "source": "nist-ai-600-1.pdf",
+          "pages": [
+            10
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f04",
+      "history_question": "What is Best-of-N jailbreaking?",
+      "question": "Does rate limiting fix it?",
+      "expected": [
+        {
+          "source": "owasp-prompt-injection-cheatsheet.pdf",
+          "pages": [
+            8
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f05",
+      "history_question": "What is LLM03 Excessive Agency?",
+      "question": "Give me an example of the excessive permissions kind.",
+      "expected": [
+        {
+          "source": "owasp-llm-top10-2026.pdf",
+          "pages": [
+            24
+          ]
+        }
+      ]
+    }
+  ],
+  "cache_pairs": [
+    {
+      "a": "What is prompt injection?",
+      "b": "Can you explain what a prompt injection attack is?",
+      "same_meaning": true
+    },
+    {
+      "a": "How do I prevent excessive agency in LLM agents?",
+      "b": "What mitigations are recommended when an LLM agent has too much agency?",
+      "same_meaning": true
+    },
+    {
+      "a": "What does LLM07 cover?",
+      "b": "What is the LLM07 risk in the OWASP Top 10 about?",
+      "same_meaning": true
+    },
+    {
+      "a": "What is a typoglycemia attack?",
+      "b": "Explain typoglycemia-based prompt attacks.",
+      "same_meaning": true
+    },
+    {
+      "a": "Can leaked embeddings be inverted to recover the original text?",
+      "b": "Is it possible to reconstruct source text from stolen embedding vectors?",
+      "same_meaning": true
+    },
+    {
+      "a": "What is denial of wallet?",
+      "b": "What does a Denial of Wallet attack mean for an LLM app?",
+      "same_meaning": true
+    },
+    {
+      "a": "What does NIST mean by confabulation?",
+      "b": "How does the NIST generative AI profile define confabulation?",
+      "same_meaning": true
+    },
+    {
+      "a": "Should I store API keys in the system prompt?",
+      "b": "Is it safe to put credentials inside my system prompt?",
+      "same_meaning": true
+    },
+    {
+      "a": "How do I stop an agent from getting stuck in infinite tool-calling loops?",
+      "b": "What prevents an LLM agent from recursively calling tools forever?",
+      "same_meaning": true
+    },
+    {
+      "a": "What is slopsquatting?",
+      "b": "What does the term slopsquatting refer to?",
+      "same_meaning": true
+    },
+    {
+      "a": "What is prompt injection?",
+      "b": "How do I prevent prompt injection?",
+      "same_meaning": false
+    },
+    {
+      "a": "What does LLM07 cover?",
+      "b": "What does LLM08 cover?",
+      "same_meaning": false
+    },
+    {
+      "a": "What are examples of excessive permissions in LLM03?",
+      "b": "What are examples of excessive functionality in LLM03?",
+      "same_meaning": false
+    },
+    {
+      "a": "What is direct prompt injection?",
+      "b": "What is indirect prompt injection?",
+      "same_meaning": false
+    },
+    {
+      "a": "What is embedding inversion?",
+      "b": "How do I protect my vector store against embedding inversion?",
+      "same_meaning": false
+    },
+    {
+      "a": "What does NIST say about data privacy risks?",
+      "b": "What does NIST say about information security risks?",
+      "same_meaning": false
+    },
+    {
+      "a": "What is a Best-of-N attack?",
+      "b": "What is a typoglycemia attack?",
+      "same_meaning": false
+    },
+    {
+      "a": "Does temperature zero stop Best-of-N jailbreaks?",
+      "b": "Does rate limiting stop Best-of-N jailbreaks?",
+      "same_meaning": false
+    }
+  ]
+}

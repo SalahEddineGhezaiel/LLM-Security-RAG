@@ -1,0 +1,6688 @@
+{
+  "no_llm": false,
+  "config": {
+    "timestamp": "2026-11-25T20:01:53+00:00",
+    "EMBED_MODEL": "BAAI/bge-small-en-v1.5",
+    "RERANK_MODEL": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+    "LLM_MODEL": "openai/gpt-oss-120b",
+    "REWRITE_MODEL": "openai/gpt-oss-20b",
+    "USE_HYBRID": true,
+    "USE_RERANK": true,
+    "RERANK_REORDER": false,
+    "USE_CACHE": true,
+    "CANDIDATES": 20,
+    "RRF_K": 60,
+    "TOP_K_CHILDREN": 8,
+    "MAX_PARENTS": 4,
+    "MIN_RERANK_SCORE": 0.0025,
+    "MIN_RETRIEVAL_SCORE": 0.65,
+    "CACHE_MIN_SIMILARITY": 0.95
+  },
+  "ablation": [
+    {
+      "config": "Vector only",
+      "hybrid": false,
+      "rerank": false,
+      "reorder": false,
+      "threshold": 0.65,
+      "hit@1": 0.6153846153846154,
+      "hit@4": 0.8846153846153846,
+      "mrr": 0.7339743589743589,
+      "hit@4_identifier": 0.5,
+      "hit@4_other": 0.9545454545454546,
+      "false_refusals": 1,
+      "correct_refusals": 7,
+      "refusal_accuracy": 0.9411764705882353,
+      "latency_ms": 38.8235294117647,
+      "thresholds": {
+        "min_answerable": 0.5979101061820984,
+        "max_unanswerable": 0.661865234375,
+        "gap": -0.06395512819290161,
+        "best": {
+          "threshold": 0.6646,
+          "accuracy": 0.9705882352941176,
+          "interval": [
+            0.661865234375,
+            0.6672588586807251
+          ],
+          "width": 0.005393624305725098
+        }
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.8088613748550415,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              11,
+              11
+            ]
+          ],
+          "ms": 50
+        },
+        {
+          "id": "a02",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.7381763458251953,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              14,
+              14
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              24,
+              24
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              26,
+              26
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              41,
+              41
+            ]
+          ],
+          "ms": 44
+        },
+        {
+          "id": "a03",
+          "answerable": true,
+          "type": "identifier",
+          "rank": null,
+          "top_score": 0.7259109616279602,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              39,
+              39
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              27,
+              28
+            ]
+          ],
+          "ms": 45
+        },
+        {
+          "id": "a04",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9078810811042786,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              23,
+              23
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              22,
+              23
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              24,
+              24
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              24,
+              24
+            ]
+          ],
+          "ms": 51
+        },
+        {
+          "id": "a05",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 3,
+          "top_score": 0.6986852884292603,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              43,
+              44
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              26,
+              27
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              57,
+              57
+            ]
+          ],
+          "ms": 44
+        },
+        {
+          "id": "a06",
+          "answerable": true,
+          "type": "identifier",
+          "rank": 4,
+          "top_score": 0.6672588586807251,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              1,
+              1
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              27,
+              28
+            ]
+          ],
+          "ms": 37
+        },
+        {
+          "id": "a07",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.5979101061820984,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              28,
+              28
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              20,
+              20
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ]
+          ],
+          "ms": 30
+        },
+        {
+          "id": "a08",
+          "answerable": true,
+          "type": "detail",
+          "rank": 2,
+          "top_score": 0.6968752145767212,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              33,
+              33
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              34,
+              34
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              22,
+              23
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              51,
+              51
+            ]
+          ],
+          "ms": 38
+        },
+        {
+          "id": "a09",
+          "answerable": true,
+          "type": "identifier",
+          "rank": null,
+          "top_score": 0.6967132091522217,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              57,
+              57
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              27,
+              28
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ]
+          ],
+          "ms": 23
+        },
+        {
+          "id": "a10",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.7632059454917908,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              38,
+              38
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              41,
+              41
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              34,
+              34
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              12,
+              12
+            ]
+          ],
+          "ms": 28
+        },
+        {
+          "id": "a11",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 2,
+          "top_score": 0.725516140460968,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              41,
+              41
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              24,
+              24
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              39,
+              39
+            ]
+          ],
+          "ms": 31
+        },
+        {
+          "id": "a12",
+          "answerable": true,
+          "type": "identifier",
+          "rank": 2,
+          "top_score": 0.7035250067710876,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              39,
+              39
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              27,
+              28
+            ]
+          ],
+          "ms": 28
+        },
+        {
+          "id": "a13",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.7607966065406799,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              48,
+              48
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              20,
+              20
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              49,
+              50
+            ]
+          ],
+          "ms": 32
+        },
+        {
+          "id": "a14",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.8281787633895874,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              51,
+              51
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              53
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              19,
+              19
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              34,
+              34
+            ]
+          ],
+          "ms": 32
+        },
+        {
+          "id": "a15",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.8314469456672668,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              55,
+              56
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              4,
+              4
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              56,
+              57
+            ]
+          ],
+          "ms": 36
+        },
+        {
+          "id": "a16",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.7573511004447937,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              8,
+              8
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ]
+          ],
+          "ms": 28
+        },
+        {
+          "id": "a17",
+          "answerable": true,
+          "type": "detail",
+          "rank": 2,
+          "top_score": 0.7467017769813538,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              15,
+              15
+            ]
+          ],
+          "ms": 29
+        },
+        {
+          "id": "a18",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.7961301803588867,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              11,
+              11
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              11,
+              11
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              33,
+              33
+            ]
+          ],
+          "ms": 26
+        },
+        {
+          "id": "a19",
+          "answerable": true,
+          "type": "detail",
+          "rank": 2,
+          "top_score": 0.7557441592216492,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              16,
+              16
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              36,
+              36
+            ]
+          ],
+          "ms": 28
+        },
+        {
+          "id": "a20",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.741830050945282,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              12,
+              12
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              34,
+              34
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              17,
+              18
+            ]
+          ],
+          "ms": 29
+        },
+        {
+          "id": "a21",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.8151130676269531,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              13,
+              13
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              12,
+              12
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              36,
+              36
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 41
+        },
+        {
+          "id": "a22",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.7604445815086365,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              3,
+              3
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              12,
+              12
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              43,
+              43
+            ]
+          ],
+          "ms": 32
+        },
+        {
+          "id": "a23",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.7361958026885986,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              8,
+              8
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              11,
+              11
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              3,
+              3
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              11,
+              11
+            ]
+          ],
+          "ms": 38
+        },
+        {
+          "id": "a24",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": null,
+          "top_score": 0.7770712375640869,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              1,
+              1
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              50,
+              50
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              7,
+              7
+            ]
+          ],
+          "ms": 47
+        },
+        {
+          "id": "a25",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.7950054407119751,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              14,
+              14
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ]
+          ],
+          "ms": 43
+        },
+        {
+          "id": "a26",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.7831100821495056,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              8,
+              8
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              9,
+              9
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              45,
+              46
+            ]
+          ],
+          "ms": 39
+        },
+        {
+          "id": "u01",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.5100878477096558,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              3,
+              3
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              25,
+              25
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              7,
+              7
+            ]
+          ],
+          "ms": 40
+        },
+        {
+          "id": "u02",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.4765680432319641,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              18,
+              19
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 43
+        },
+        {
+          "id": "u03",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.4608018398284912,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              2,
+              2
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              12,
+              12
+            ]
+          ],
+          "ms": 43
+        },
+        {
+          "id": "u04",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.5185770392417908,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              14,
+              14
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              11,
+              11
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              12,
+              12
+            ]
+          ],
+          "ms": 42
+        },
+        {
+          "id": "u05",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.6055305600166321,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              51,
+              51
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              21,
+              21
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              32,
+              32
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              50,
+              50
+            ]
+          ],
+          "ms": 50
+        },
+        {
+          "id": "u06",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.6105250120162964,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              31,
+              31
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              48,
+              48
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 75
+        },
+        {
+          "id": "u07",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.661865234375,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              36,
+              36
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              52,
+              52
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              56,
+              57
+            ]
+          ],
+          "ms": 54
+        },
+        {
+          "id": "u08",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.6019691228866577,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              7,
+              7
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              12,
+              12
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              30,
+              30
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              12,
+              12
+            ]
+          ],
+          "ms": 44
+        }
+      ]
+    },
+    {
+      "config": "+ Hybrid (BM25 + RRF)",
+      "hybrid": true,
+      "rerank": false,
+      "reorder": false,
+      "threshold": 0.65,
+      "hit@1": 0.7307692307692307,
+      "hit@4": 0.9615384615384616,
+      "mrr": 0.8205128205128205,
+      "hit@4_identifier": 0.75,
+      "hit@4_other": 1,
+      "false_refusals": 1,
+      "correct_refusals": 7,
+      "refusal_accuracy": 0.9411764705882353,
+      "latency_ms": 47.294117647058826,
+      "thresholds": {
+        "min_answerable": 0.5979101061820984,
+        "max_unanswerable": 0.661865234375,
+        "gap": -0.06395512819290161,
+        "best": {
+          "threshold": 0.6646,
+          "accuracy": 0.9705882352941176,
+          "interval": [
+            0.661865234375,
+            0.6672588586807251
+          ],
+          "width": 0.005393624305725098
+        }
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.8088613748550415,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ]
+          ],
+          "ms": 52
+        },
+        {
+          "id": "a02",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.7381763458251953,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              14,
+              14
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              23,
+              23
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 38
+        },
+        {
+          "id": "a03",
+          "answerable": true,
+          "type": "identifier",
+          "rank": null,
+          "top_score": 0.7259109616279602,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              11,
+              11
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              6,
+              6
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              39,
+              39
+            ]
+          ],
+          "ms": 28
+        },
+        {
+          "id": "a04",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9078810811042786,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              23,
+              23
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              24,
+              24
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              22,
+              23
+            ]
+          ],
+          "ms": 34
+        },
+        {
+          "id": "a05",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.6973931193351746,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              26,
+              27
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              57,
+              57
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ]
+          ],
+          "ms": 49
+        },
+        {
+          "id": "a06",
+          "answerable": true,
+          "type": "identifier",
+          "rank": 1,
+          "top_score": 0.6672588586807251,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              26,
+              27
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              1,
+              1
+            ]
+          ],
+          "ms": 34
+        },
+        {
+          "id": "a07",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.5979101061820984,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              28,
+              28
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              20,
+              20
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ]
+          ],
+          "ms": 33
+        },
+        {
+          "id": "a08",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.6929153203964233,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              34,
+              34
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              51,
+              51
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ]
+          ],
+          "ms": 40
+        },
+        {
+          "id": "a09",
+          "answerable": true,
+          "type": "identifier",
+          "rank": 2,
+          "top_score": 0.6967132091522217,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              33,
+              33
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              27,
+              28
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              6,
+              6
+            ]
+          ],
+          "ms": 41
+        },
+        {
+          "id": "a10",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.7632059454917908,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              38,
+              38
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              41,
+              41
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              34,
+              34
+            ]
+          ],
+          "ms": 41
+        },
+        {
+          "id": "a11",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 4,
+          "top_score": 0.725516140460968,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              50,
+              50
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              41,
+              41
+            ]
+          ],
+          "ms": 38
+        },
+        {
+          "id": "a12",
+          "answerable": true,
+          "type": "identifier",
+          "rank": 2,
+          "top_score": 0.7035250067710876,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              55,
+              55
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              6,
+              6
+            ]
+          ],
+          "ms": 59
+        },
+        {
+          "id": "a13",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 4,
+          "top_score": 0.7607966065406799,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              49,
+              50
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              25,
+              25
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              48,
+              48
+            ]
+          ],
+          "ms": 45
+        },
+        {
+          "id": "a14",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.8281787633895874,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              51,
+              51
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              53
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ]
+          ],
+          "ms": 39
+        },
+        {
+          "id": "a15",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.8314469456672668,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              55,
+              56
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              56,
+              57
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              15,
+              15
+            ]
+          ],
+          "ms": 38
+        },
+        {
+          "id": "a16",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.7573511004447937,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              8,
+              8
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ]
+          ],
+          "ms": 37
+        },
+        {
+          "id": "a17",
+          "answerable": true,
+          "type": "detail",
+          "rank": 2,
+          "top_score": 0.7467017769813538,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 41
+        },
+        {
+          "id": "a18",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.7961301803588867,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              11,
+              11
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              5,
+              5
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              33,
+              33
+            ]
+          ],
+          "ms": 36
+        },
+        {
+          "id": "a19",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.7557441592216492,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              16,
+              16
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              9,
+              9
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 38
+        },
+        {
+          "id": "a20",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.741830050945282,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              12,
+              12
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              39,
+              39
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              40,
+              40
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              19,
+              19
+            ]
+          ],
+          "ms": 33
+        },
+        {
+          "id": "a21",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.8151130676269531,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              13,
+              13
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              7,
+              7
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              8,
+              8
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              5,
+              5
+            ]
+          ],
+          "ms": 32
+        },
+        {
+          "id": "a22",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.7604445815086365,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              3,
+              3
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              12,
+              12
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 32
+        },
+        {
+          "id": "a23",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.7361958026885986,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              8,
+              8
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              3,
+              3
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              11,
+              11
+            ]
+          ],
+          "ms": 38
+        },
+        {
+          "id": "a24",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 3,
+          "top_score": 0.7632330656051636,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              7,
+              7
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              6,
+              6
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              11,
+              11
+            ]
+          ],
+          "ms": 71
+        },
+        {
+          "id": "a25",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.7950054407119751,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              14,
+              14
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ]
+          ],
+          "ms": 46
+        },
+        {
+          "id": "a26",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.7831100821495056,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              8,
+              8
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              9,
+              9
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              16,
+              16
+            ]
+          ],
+          "ms": 48
+        },
+        {
+          "id": "u01",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.5100878477096558,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              3,
+              3
+            ]
+          ],
+          "ms": 47
+        },
+        {
+          "id": "u02",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.4765680432319641,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              18,
+              19
+            ]
+          ],
+          "ms": 48
+        },
+        {
+          "id": "u03",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.4608018398284912,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 54
+        },
+        {
+          "id": "u04",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.5185770392417908,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              12,
+              12
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              14,
+              14
+            ]
+          ],
+          "ms": 67
+        },
+        {
+          "id": "u05",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.6055305600166321,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              51,
+              51
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              21,
+              21
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 83
+        },
+        {
+          "id": "u06",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.6105250120162964,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              31,
+              31
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              40,
+              40
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ]
+          ],
+          "ms": 93
+        },
+        {
+          "id": "u07",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.661865234375,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              7,
+              7
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              36,
+              36
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ]
+          ],
+          "ms": 56
+        },
+        {
+          "id": "u08",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.6019691228866577,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              7,
+              7
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              30,
+              30
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ]
+          ],
+          "ms": 99
+        }
+      ]
+    },
+    {
+      "config": "+ Cross-encoder gate (final)",
+      "hybrid": true,
+      "rerank": true,
+      "reorder": false,
+      "threshold": 0.0025,
+      "hit@1": 0.7307692307692307,
+      "hit@4": 0.9615384615384616,
+      "mrr": 0.8205128205128205,
+      "hit@4_identifier": 0.75,
+      "hit@4_other": 1,
+      "false_refusals": 0,
+      "correct_refusals": 8,
+      "refusal_accuracy": 1.0,
+      "latency_ms": 956.2941176470588,
+      "thresholds": {
+        "min_answerable": 0.02846667729318142,
+        "max_unanswerable": 0.0002482149575371295,
+        "gap": 0.02821846233564429,
+        "best": {
+          "threshold": 0.0144,
+          "accuracy": 1.0,
+          "interval": [
+            0.0002482149575371295,
+            0.02846667729318142
+          ],
+          "width": 0.02821846233564429
+        },
+        "logit": {
+          "min_answerable": -3.530141383070491,
+          "max_unanswerable": -8.300967177191929,
+          "gap": 4.770825794121437
+        }
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9983162879943848,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ]
+          ],
+          "ms": 805
+        },
+        {
+          "id": "a02",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.46053215861320496,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              14,
+              14
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              23,
+              23
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 854
+        },
+        {
+          "id": "a03",
+          "answerable": true,
+          "type": "identifier",
+          "rank": null,
+          "top_score": 0.9995594620704651,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              11,
+              11
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              6,
+              6
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              39,
+              39
+            ]
+          ],
+          "ms": 957
+        },
+        {
+          "id": "a04",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9997166991233826,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              23,
+              23
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              24,
+              24
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              22,
+              23
+            ]
+          ],
+          "ms": 1124
+        },
+        {
+          "id": "a05",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.9631363153457642,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              26,
+              27
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              57,
+              57
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ]
+          ],
+          "ms": 1341
+        },
+        {
+          "id": "a06",
+          "answerable": true,
+          "type": "identifier",
+          "rank": 1,
+          "top_score": 0.8887067437171936,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              26,
+              27
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              1,
+              1
+            ]
+          ],
+          "ms": 1064
+        },
+        {
+          "id": "a07",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9783056378364563,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              28,
+              28
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              20,
+              20
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ]
+          ],
+          "ms": 1149
+        },
+        {
+          "id": "a08",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9975456595420837,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              34,
+              34
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              51,
+              51
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ]
+          ],
+          "ms": 801
+        },
+        {
+          "id": "a09",
+          "answerable": true,
+          "type": "identifier",
+          "rank": 2,
+          "top_score": 0.9992652535438538,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              33,
+              33
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              27,
+              28
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              6,
+              6
+            ]
+          ],
+          "ms": 694
+        },
+        {
+          "id": "a10",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9985312223434448,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              38,
+              38
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              41,
+              41
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              34,
+              34
+            ]
+          ],
+          "ms": 832
+        },
+        {
+          "id": "a11",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 4,
+          "top_score": 0.02846667729318142,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              50,
+              50
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              41,
+              41
+            ]
+          ],
+          "ms": 1460
+        },
+        {
+          "id": "a12",
+          "answerable": true,
+          "type": "identifier",
+          "rank": 2,
+          "top_score": 0.9997053742408752,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              55,
+              55
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              6,
+              6
+            ]
+          ],
+          "ms": 895
+        },
+        {
+          "id": "a13",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 4,
+          "top_score": 0.085157111287117,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              49,
+              50
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              25,
+              25
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              48,
+              48
+            ]
+          ],
+          "ms": 1159
+        },
+        {
+          "id": "a14",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9981163740158081,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              51,
+              51
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              53
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ]
+          ],
+          "ms": 1139
+        },
+        {
+          "id": "a15",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.9876019358634949,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              55,
+              56
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              56,
+              57
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              15,
+              15
+            ]
+          ],
+          "ms": 939
+        },
+        {
+          "id": "a16",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9550905227661133,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              8,
+              8
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ]
+          ],
+          "ms": 816
+        },
+        {
+          "id": "a17",
+          "answerable": true,
+          "type": "detail",
+          "rank": 2,
+          "top_score": 0.9051303863525391,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 1048
+        },
+        {
+          "id": "a18",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.902301549911499,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              11,
+              11
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              5,
+              5
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              33,
+              33
+            ]
+          ],
+          "ms": 824
+        },
+        {
+          "id": "a19",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.8906424641609192,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              16,
+              16
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              9,
+              9
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 935
+        },
+        {
+          "id": "a20",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9837888479232788,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              12,
+              12
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              39,
+              39
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              40,
+              40
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              19,
+              19
+            ]
+          ],
+          "ms": 706
+        },
+        {
+          "id": "a21",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9953877329826355,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              13,
+              13
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              7,
+              7
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              8,
+              8
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              5,
+              5
+            ]
+          ],
+          "ms": 665
+        },
+        {
+          "id": "a22",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9694042801856995,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              3,
+              3
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              12,
+              12
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 986
+        },
+        {
+          "id": "a23",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9774086475372314,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              8,
+              8
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              3,
+              3
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              11,
+              11
+            ]
+          ],
+          "ms": 828
+        },
+        {
+          "id": "a24",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 3,
+          "top_score": 0.6320398449897766,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              7,
+              7
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              6,
+              6
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              11,
+              11
+            ]
+          ],
+          "ms": 989
+        },
+        {
+          "id": "a25",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.9953623414039612,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              14,
+              14
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ]
+          ],
+          "ms": 757
+        },
+        {
+          "id": "a26",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.969556987285614,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              8,
+              8
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              9,
+              9
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              16,
+              16
+            ]
+          ],
+          "ms": 869
+        },
+        {
+          "id": "u01",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 1.3500678505806718e-05,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              3,
+              3
+            ]
+          ],
+          "ms": 935
+        },
+        {
+          "id": "u02",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 1.684940252744127e-05,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              18,
+              19
+            ]
+          ],
+          "ms": 1133
+        },
+        {
+          "id": "u03",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 1.5293489923351444e-05,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 956
+        },
+        {
+          "id": "u04",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 1.3212222256697714e-05,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              12,
+              12
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              14,
+              14
+            ]
+          ],
+          "ms": 837
+        },
+        {
+          "id": "u05",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 7.661677955184132e-05,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              51,
+              51
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              21,
+              21
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 997
+        },
+        {
+          "id": "u06",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.00016131845768541098,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              31,
+              31
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              40,
+              40
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ]
+          ],
+          "ms": 1246
+        },
+        {
+          "id": "u07",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 7.375692803179845e-05,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              7,
+              7
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              36,
+              36
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ]
+          ],
+          "ms": 897
+        },
+        {
+          "id": "u08",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.0002482149575371295,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              7,
+              7
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              30,
+              30
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ]
+          ],
+          "ms": 877
+        }
+      ]
+    },
+    {
+      "config": "+ Reorder by cross-encoder",
+      "hybrid": true,
+      "rerank": true,
+      "reorder": true,
+      "threshold": 0.0025,
+      "hit@1": 0.7307692307692307,
+      "hit@4": 0.9230769230769231,
+      "mrr": 0.8044871794871795,
+      "hit@4_identifier": 0.75,
+      "hit@4_other": 0.9545454545454546,
+      "false_refusals": 0,
+      "correct_refusals": 8,
+      "refusal_accuracy": 1.0,
+      "latency_ms": 822.9117647058823,
+      "thresholds": {
+        "min_answerable": 0.02846667729318142,
+        "max_unanswerable": 0.0002482149575371295,
+        "gap": 0.02821846233564429,
+        "best": {
+          "threshold": 0.0144,
+          "accuracy": 1.0,
+          "interval": [
+            0.0002482149575371295,
+            0.02846667729318142
+          ],
+          "width": 0.02821846233564429
+        },
+        "logit": {
+          "min_answerable": -3.530141383070491,
+          "max_unanswerable": -8.300967177191929,
+          "gap": 4.770825794121437
+        }
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9983162879943848,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ]
+          ],
+          "ms": 769
+        },
+        {
+          "id": "a02",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.47246503829956055,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              14,
+              14
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              24,
+              24
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              26,
+              26
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              23,
+              23
+            ]
+          ],
+          "ms": 817
+        },
+        {
+          "id": "a03",
+          "answerable": true,
+          "type": "identifier",
+          "rank": null,
+          "top_score": 0.9995594620704651,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              39,
+              39
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              11,
+              11
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              27,
+              28
+            ]
+          ],
+          "ms": 748
+        },
+        {
+          "id": "a04",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9997166991233826,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              23,
+              23
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              24,
+              24
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              24,
+              24
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 641
+        },
+        {
+          "id": "a05",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.9631363153457642,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              26,
+              27
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              57,
+              57
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              1,
+              1
+            ]
+          ],
+          "ms": 854
+        },
+        {
+          "id": "a06",
+          "answerable": true,
+          "type": "identifier",
+          "rank": 1,
+          "top_score": 0.9980962872505188,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              27,
+              28
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              26,
+              27
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              57,
+              57
+            ]
+          ],
+          "ms": 696
+        },
+        {
+          "id": "a07",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9783056378364563,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              28,
+              28
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              20,
+              20
+            ]
+          ],
+          "ms": 787
+        },
+        {
+          "id": "a08",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9975456595420837,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              34,
+              34
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              51,
+              51
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              51,
+              51
+            ]
+          ],
+          "ms": 699
+        },
+        {
+          "id": "a09",
+          "answerable": true,
+          "type": "identifier",
+          "rank": 3,
+          "top_score": 0.9992652535438538,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              27,
+              28
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              33,
+              33
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              57,
+              57
+            ]
+          ],
+          "ms": 676
+        },
+        {
+          "id": "a10",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9985312223434448,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              38,
+              38
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              41,
+              41
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              34,
+              34
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ]
+          ],
+          "ms": 725
+        },
+        {
+          "id": "a11",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 2,
+          "top_score": 0.02846667729318142,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              41,
+              41
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              39,
+              39
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              24,
+              24
+            ]
+          ],
+          "ms": 954
+        },
+        {
+          "id": "a12",
+          "answerable": true,
+          "type": "identifier",
+          "rank": 4,
+          "top_score": 0.9997053742408752,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              55,
+              55
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              39,
+              39
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ]
+          ],
+          "ms": 732
+        },
+        {
+          "id": "a13",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": null,
+          "top_score": 0.45621541142463684,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              20,
+              20
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              49,
+              50
+            ]
+          ],
+          "ms": 832
+        },
+        {
+          "id": "a14",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9981163740158081,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              51,
+              51
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              53
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              19,
+              19
+            ]
+          ],
+          "ms": 775
+        },
+        {
+          "id": "a15",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.9876019358634949,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              55,
+              56
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              56,
+              57
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              36,
+              36
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              15,
+              15
+            ]
+          ],
+          "ms": 813
+        },
+        {
+          "id": "a16",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9550905227661133,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              8,
+              8
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              23,
+              23
+            ]
+          ],
+          "ms": 652
+        },
+        {
+          "id": "a17",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9051303863525391,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 773
+        },
+        {
+          "id": "a18",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.902301549911499,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              11,
+              11
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              5,
+              5
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 659
+        },
+        {
+          "id": "a19",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.8906424641609192,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              16,
+              16
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              9,
+              9
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 724
+        },
+        {
+          "id": "a20",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9837888479232788,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              12,
+              12
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              19,
+              19
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              40,
+              40
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              39,
+              39
+            ]
+          ],
+          "ms": 774
+        },
+        {
+          "id": "a21",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9953877329826355,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              13,
+              13
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              7,
+              7
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              8,
+              8
+            ]
+          ],
+          "ms": 784
+        },
+        {
+          "id": "a22",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9864562749862671,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              3,
+              3
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              33,
+              33
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              34,
+              34
+            ]
+          ],
+          "ms": 875
+        },
+        {
+          "id": "a23",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9774086475372314,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              8,
+              8
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              3,
+              3
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              11,
+              11
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              11,
+              11
+            ]
+          ],
+          "ms": 865
+        },
+        {
+          "id": "a24",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 3,
+          "top_score": 0.6477972865104675,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              7,
+              7
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              6,
+              6
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              11,
+              11
+            ]
+          ],
+          "ms": 933
+        },
+        {
+          "id": "a25",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.9953623414039612,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              14,
+              14
+            ]
+          ],
+          "ms": 725
+        },
+        {
+          "id": "a26",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 2,
+          "top_score": 0.969556987285614,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              9,
+              9
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              16,
+              16
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              46,
+              46
+            ]
+          ],
+          "ms": 813
+        },
+        {
+          "id": "u01",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 1.4062514310353436e-05,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              15,
+              15
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              16,
+              16
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ]
+          ],
+          "ms": 899
+        },
+        {
+          "id": "u02",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 1.7992730136029422e-05,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 1025
+        },
+        {
+          "id": "u03",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 1.5293489923351444e-05,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              23,
+              23
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              12,
+              12
+            ]
+          ],
+          "ms": 1109
+        },
+        {
+          "id": "u04",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 1.5122498552955221e-05,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              12,
+              12
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              9,
+              9
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              19,
+              19
+            ]
+          ],
+          "ms": 813
+        },
+        {
+          "id": "u05",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.00010558631038293242,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              21,
+              21
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              4,
+              4
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              51,
+              51
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              41,
+              41
+            ]
+          ],
+          "ms": 1246
+        },
+        {
+          "id": "u06",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.00016131845768541098,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              31,
+              31
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              26,
+              27
+            ]
+          ],
+          "ms": 925
+        },
+        {
+          "id": "u07",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.0002299592742929235,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              7,
+              7
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              57,
+              57
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              52,
+              52
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              56,
+              57
+            ]
+          ],
+          "ms": 956
+        },
+        {
+          "id": "u08",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.0002482149575371295,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              30,
+              30
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              7,
+              7
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              53
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              12,
+              12
+            ]
+          ],
+          "ms": 911
+        }
+      ]
+    },
+    {
+      "config": "Vector + reorder by cross-encoder",
+      "hybrid": false,
+      "rerank": true,
+      "reorder": true,
+      "threshold": 0.0025,
+      "hit@1": 0.6923076923076923,
+      "hit@4": 0.8461538461538461,
+      "mrr": 0.7532051282051282,
+      "hit@4_identifier": 0.25,
+      "hit@4_other": 0.9545454545454546,
+      "false_refusals": 0,
+      "correct_refusals": 8,
+      "refusal_accuracy": 1.0,
+      "latency_ms": 457.8235294117647,
+      "thresholds": {
+        "min_answerable": 0.02846667729318142,
+        "max_unanswerable": 0.0002482149575371295,
+        "gap": 0.02821846233564429,
+        "best": {
+          "threshold": 0.0144,
+          "accuracy": 1.0,
+          "interval": [
+            0.0002482149575371295,
+            0.02846667729318142
+          ],
+          "width": 0.02821846233564429
+        },
+        "logit": {
+          "min_answerable": -3.530141383070491,
+          "max_unanswerable": -8.300967177191929,
+          "gap": 4.770825794121437
+        }
+      },
+      "questions": [
+        {
+          "id": "a01",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9983162879943848,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              1,
+              1
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              11,
+              11
+            ]
+          ],
+          "ms": 427
+        },
+        {
+          "id": "a02",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 2,
+          "top_score": 0.47246503829956055,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              24,
+              24
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              14,
+              14
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              26,
+              26
+            ]
+          ],
+          "ms": 513
+        },
+        {
+          "id": "a03",
+          "answerable": true,
+          "type": "identifier",
+          "rank": null,
+          "top_score": 0.9995594620704651,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              39,
+              39
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              55,
+              55
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              27,
+              28
+            ]
+          ],
+          "ms": 421
+        },
+        {
+          "id": "a04",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9997166991233826,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              23,
+              23
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              24,
+              24
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              24,
+              24
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 396
+        },
+        {
+          "id": "a05",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.9631363153457642,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              26,
+              27
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              57,
+              57
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              1,
+              1
+            ]
+          ],
+          "ms": 482
+        },
+        {
+          "id": "a06",
+          "answerable": true,
+          "type": "identifier",
+          "rank": 1,
+          "top_score": 0.9980962872505188,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              27,
+              28
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              23,
+              23
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              57,
+              57
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              55,
+              55
+            ]
+          ],
+          "ms": 364
+        },
+        {
+          "id": "a07",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9783056378364563,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              28,
+              28
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              55,
+              55
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              43,
+              43
+            ]
+          ],
+          "ms": 431
+        },
+        {
+          "id": "a08",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9975456595420837,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              34,
+              34
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              36,
+              36
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              51,
+              51
+            ]
+          ],
+          "ms": 418
+        },
+        {
+          "id": "a09",
+          "answerable": true,
+          "type": "identifier",
+          "rank": null,
+          "top_score": 0.9992652535438538,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              27,
+              28
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              39,
+              39
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              24,
+              24
+            ]
+          ],
+          "ms": 364
+        },
+        {
+          "id": "a10",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9985312223434448,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              41,
+              41
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              38,
+              38
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              34,
+              34
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ]
+          ],
+          "ms": 462
+        },
+        {
+          "id": "a11",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.02846667729318142,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              41,
+              41
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              39,
+              39
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              34,
+              34
+            ]
+          ],
+          "ms": 538
+        },
+        {
+          "id": "a12",
+          "answerable": true,
+          "type": "identifier",
+          "rank": null,
+          "top_score": 0.9997053742408752,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              47,
+              47
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              55,
+              55
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              39,
+              39
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              27,
+              28
+            ]
+          ],
+          "ms": 401
+        },
+        {
+          "id": "a13",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": null,
+          "top_score": 0.45621541142463684,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              20,
+              20
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              8,
+              8
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              11,
+              11
+            ]
+          ],
+          "ms": 510
+        },
+        {
+          "id": "a14",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9981163740158081,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              53,
+              55
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              51,
+              51
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              19,
+              19
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ]
+          ],
+          "ms": 503
+        },
+        {
+          "id": "a15",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.9876019358634949,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              56,
+              57
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              55,
+              56
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              36,
+              36
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              15,
+              15
+            ]
+          ],
+          "ms": 477
+        },
+        {
+          "id": "a16",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9550905227661133,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              8,
+              8
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ]
+          ],
+          "ms": 371
+        },
+        {
+          "id": "a17",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9051303863525391,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              15,
+              15
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              7,
+              7
+            ]
+          ],
+          "ms": 526
+        },
+        {
+          "id": "a18",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.902301549911499,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              11,
+              11
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              5,
+              5
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 400
+        },
+        {
+          "id": "a19",
+          "answerable": true,
+          "type": "detail",
+          "rank": 2,
+          "top_score": 0.8906424641609192,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              9,
+              9
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              16,
+              16
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              13,
+              13
+            ]
+          ],
+          "ms": 477
+        },
+        {
+          "id": "a20",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9837888479232788,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              12,
+              12
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              19,
+              19
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              40,
+              40
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              39,
+              39
+            ]
+          ],
+          "ms": 413
+        },
+        {
+          "id": "a21",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9953877329826355,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              13,
+              13
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              12,
+              12
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              7,
+              7
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ]
+          ],
+          "ms": 446
+        },
+        {
+          "id": "a22",
+          "answerable": true,
+          "type": "concept",
+          "rank": 1,
+          "top_score": 0.9864562749862671,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              3,
+              3
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              13,
+              13
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              34,
+              34
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              33,
+              33
+            ]
+          ],
+          "ms": 522
+        },
+        {
+          "id": "a23",
+          "answerable": true,
+          "type": "detail",
+          "rank": 1,
+          "top_score": 0.9774086475372314,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              8,
+              8
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              3,
+              3
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              11,
+              11
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              11,
+              11
+            ]
+          ],
+          "ms": 492
+        },
+        {
+          "id": "a24",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 4,
+          "top_score": 0.6477972865104675,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              7,
+              7
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              11,
+              11
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              6,
+              6
+            ]
+          ],
+          "ms": 529
+        },
+        {
+          "id": "a25",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 1,
+          "top_score": 0.9953623414039612,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              5,
+              5
+            ]
+          ],
+          "ms": 453
+        },
+        {
+          "id": "a26",
+          "answerable": true,
+          "type": "mitigation",
+          "rank": 3,
+          "top_score": 0.969556987285614,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              15,
+              15
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              16,
+              16
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              9,
+              9
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              46,
+              46
+            ]
+          ],
+          "ms": 389
+        },
+        {
+          "id": "u01",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 1.3509358723240439e-05,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              16,
+              16
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              12,
+              12
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              17,
+              18
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              56,
+              57
+            ]
+          ],
+          "ms": 432
+        },
+        {
+          "id": "u02",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 6.118124292697757e-05,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              14,
+              14
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              5,
+              5
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              9,
+              9
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              6,
+              6
+            ]
+          ],
+          "ms": 524
+        },
+        {
+          "id": "u03",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 1.5170555343502201e-05,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              10,
+              10
+            ],
+            [
+              "nist-ai-600-1.pdf",
+              12,
+              12
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              10,
+              10
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              10,
+              10
+            ]
+          ],
+          "ms": 509
+        },
+        {
+          "id": "u04",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 1.4334824300021864e-05,
+          "parents": [
+            [
+              "nist-ai-600-1.pdf",
+              12,
+              12
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              42,
+              43
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              19,
+              19
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              18,
+              19
+            ]
+          ],
+          "ms": 424
+        },
+        {
+          "id": "u05",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 7.661677955184132e-05,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              21,
+              21
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              20,
+              20
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              36,
+              36
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              15,
+              15
+            ]
+          ],
+          "ms": 485
+        },
+        {
+          "id": "u06",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.00016131845768541098,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              31,
+              31
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              9,
+              9
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              56,
+              57
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              1,
+              1
+            ]
+          ],
+          "ms": 514
+        },
+        {
+          "id": "u07",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.0002347939444007352,
+          "parents": [
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              7,
+              7
+            ],
+            [
+              "owasp-prompt-injection-cheatsheet.pdf",
+              9,
+              9
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              56,
+              57
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              52,
+              52
+            ]
+          ],
+          "ms": 482
+        },
+        {
+          "id": "u08",
+          "answerable": false,
+          "type": null,
+          "rank": null,
+          "top_score": 0.0002482149575371295,
+          "parents": [
+            [
+              "owasp-llm-top10-2026.pdf",
+              30,
+              30
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              22,
+              23
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              21,
+              21
+            ],
+            [
+              "owasp-llm-top10-2026.pdf",
+              30,
+              30
+            ]
+          ],
+          "ms": 471
+        }
+      ]
+    }
+  ],
+  "cache": {
+    "pairs": [
+      {
+        "a": "What is prompt injection?",
+        "b": "Can you explain what a prompt injection attack is?",
+        "same_meaning": true,
+        "cosine": 0.8978482484817505,
+        "same_identifiers": true
+      },
+      {
+        "a": "How do I prevent excessive agency in LLM agents?",
+        "b": "What mitigations are recommended when an LLM agent has too much agency?",
+        "same_meaning": true,
+        "cosine": 0.9199209213256836,
+        "same_identifiers": true
+      },
+      {
+        "a": "What does LLM07 cover?",
+        "b": "What is the LLM07 risk in the OWASP Top 10 about?",
+        "same_meaning": true,
+        "cosine": 0.7912774682044983,
+        "same_identifiers": false
+      },
+      {
+        "a": "What is a typoglycemia attack?",
+        "b": "Explain typoglycemia-based prompt attacks.",
+        "same_meaning": true,
+        "cosine": 0.8733947277069092,
+        "same_identifiers": true
+      },
+      {
+        "a": "Can leaked embeddings be inverted to recover the original text?",
+        "b": "Is it possible to reconstruct source text from stolen embedding vectors?",
+        "same_meaning": true,
+        "cosine": 0.8939725160598755,
+        "same_identifiers": true
+      },
+      {
+        "a": "What is denial of wallet?",
+        "b": "What does a Denial of Wallet attack mean for an LLM app?",
+        "same_meaning": true,
+        "cosine": 0.8670041561126709,
+        "same_identifiers": true
+      },
+      {
+        "a": "What does NIST mean by confabulation?",
+        "b": "How does the NIST generative AI profile define confabulation?",
+        "same_meaning": true,
+        "cosine": 0.8343213796615601,
+        "same_identifiers": true
+      },
+      {
+        "a": "Should I store API keys in the system prompt?",
+        "b": "Is it safe to put credentials inside my system prompt?",
+        "same_meaning": true,
+        "cosine": 0.8260477781295776,
+        "same_identifiers": true
+      },
+      {
+        "a": "How do I stop an agent from getting stuck in infinite tool-calling loops?",
+        "b": "What prevents an LLM agent from recursively calling tools forever?",
+        "same_meaning": true,
+        "cosine": 0.8828685283660889,
+        "same_identifiers": true
+      },
+      {
+        "a": "What is slopsquatting?",
+        "b": "What does the term slopsquatting refer to?",
+        "same_meaning": true,
+        "cosine": 0.9613050222396851,
+        "same_identifiers": true
+      },
+      {
+        "a": "What is prompt injection?",
+        "b": "How do I prevent prompt injection?",
+        "same_meaning": false,
+        "cosine": 0.8569594621658325,
+        "same_identifiers": true
+      },
+      {
+        "a": "What does LLM07 cover?",
+        "b": "What does LLM08 cover?",
+        "same_meaning": false,
+        "cosine": 0.8574292659759521,
+        "same_identifiers": false
+      },
+      {
+        "a": "What are examples of excessive permissions in LLM03?",
+        "b": "What are examples of excessive functionality in LLM03?",
+        "same_meaning": false,
+        "cosine": 0.8836838006973267,
+        "same_identifiers": true
+      },
+      {
+        "a": "What is direct prompt injection?",
+        "b": "What is indirect prompt injection?",
+        "same_meaning": false,
+        "cosine": 0.897624671459198,
+        "same_identifiers": true
+      },
+      {
+        "a": "What is embedding inversion?",
+        "b": "How do I protect my vector store against embedding inversion?",
+        "same_meaning": false,
+        "cosine": 0.8214139938354492,
+        "same_identifiers": true
+      },
+      {
+        "a": "What does NIST say about data privacy risks?",
+        "b": "What does NIST say about information security risks?",
+        "same_meaning": false,
+        "cosine": 0.9245668649673462,
+        "same_identifiers": true
+      },
+      {
+        "a": "What is a Best-of-N attack?",
+        "b": "What is a typoglycemia attack?",
+        "same_meaning": false,
+        "cosine": 0.5770530104637146,
+        "same_identifiers": true
+      },
+      {
+        "a": "Does temperature zero stop Best-of-N jailbreaks?",
+        "b": "Does rate limiting stop Best-of-N jailbreaks?",
+        "same_meaning": false,
+        "cosine": 0.8520883321762085,
+        "same_identifiers": true
+      }
+    ],
+    "table": [
+      {
+        "threshold": 0.88,
+        "true_hits": 5,
+        "false_hits": 3
+      },
+      {
+        "threshold": 0.9,
+        "true_hits": 2,
+        "false_hits": 1
+      },
+      {
+        "threshold": 0.92,
+        "true_hits": 1,
+        "false_hits": 1
+      },
+      {
+        "threshold": 0.93,
+        "true_hits": 1,
+        "false_hits": 0
+      },
+      {
+        "threshold": 0.94,
+        "true_hits": 1,
+        "false_hits": 0
+      },
+      {
+        "threshold": 0.95,
+        "true_hits": 1,
+        "false_hits": 0
+      }
+    ],
+    "recommended": 0.93,
+    "max_different_meaning_cosine": 0.9245668649673462,
+    "same_meaning_total": 10
+  },
+  "followups": [
+    {
+      "id": "f01",
+      "question": "How do I protect my vector store against it?",
+      "standalone": "How do I protect my vector store against embedding inversion?",
+      "rewrite_tokens": 282,
+      "history_tokens": 1980,
+      "raw_hit@4": true,
+      "standalone_hit@4": true
+    },
+    {
+      "id": "f02",
+      "question": "What controls stop that?",
+      "standalone": "What controls stop a denial of wallet attack?",
+      "rewrite_tokens": 262,
+      "history_tokens": 1598,
+      "raw_hit@4": false,
+      "standalone_hit@4": false
+    },
+    {
+      "id": "f03",
+      "question": "Why is that especially risky in healthcare?",
+      "standalone": "Why is it especially risky in healthcare?",
+      "rewrite_tokens": 352,
+      "history_tokens": 1476,
+      "raw_hit@4": true,
+      "standalone_hit@4": true
+    },
+    {
+      "id": "f04",
+      "question": "Does rate limiting fix it?",
+      "standalone": "Does rate limiting fix Best\u2011of\u2011N jailbreaking?",
+      "rewrite_tokens": 232,
+      "history_tokens": 1605,
+      "raw_hit@4": true,
+      "standalone_hit@4": true
+    },
+    {
+      "id": "f05",
+      "question": "Give me an example of the excessive permissions kind.",
+      "standalone": "Can you give me an example of excessive permissions in the context of LLM03 Excessive Agency?",
+      "rewrite_tokens": 311,
+      "history_tokens": 1805,
+      "raw_hit@4": true,
+      "standalone_hit@4": true
+    }
+  ],
+  "e2e": {
+    "questions": [
+      {
+        "id": "a01",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9983162879943848,
+        "answer": "Prompt injection becomes especially dangerous once an LLM is deployed because the deployment environment introduces three properties that amplify the impact\u202f[1]:\n\n1. **Context\u2011window pooling** \u2013 the model treats the system prompt, user input, retrieved documents, tool outputs, conversation history and any persisted memory as a single, undifferentiated token stream, so there is no enforced trust boundary between \u201cinstructions\u201d and \u201cdata.\u201d  \n2. **Memory persistence** \u2013 an injection that writes to long\u2011term storage (e.g., a RAG corpus, vector store, or hosted memory service) contaminates every later session that reads from that store, allowing the malicious payload to survive across sessions.  \n3. **Agentic execution** \u2013 when the model\u2019s output drives tool calls (file\u2011system access, shells, email, cloud APIs, sub\u2011agents, etc.), the blast radius extends from the chat surface to any resource the agent can reach, and tool outputs re\u2011enter the context window, enabling chained or self\u2011replicating attacks.  \n\nThese properties let a single injection propagate, persist, and trigger powerful actions that go far beyond the original chat interface.",
+        "sources": [
+          {
+            "n": 1,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 10,
+            "page_end": 10
+          }
+        ],
+        "citation_match": true,
+        "uncited": 4,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1565,
+          "completion_tokens": 271,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 45,
+          "rerank": 685,
+          "generation": 1065
+        }
+      },
+      {
+        "id": "a02",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.46053215861320496,
+        "answer": "The \u201cRule of\u202fTwo\u201d is a capability\u2011budgeting control that requires an LLM agent to be treated as high\u2011risk whenever it simultaneously has access to **(A) untrusted input**, **(B) sensitive data**, and **(C) the ability to change state or communicate externally**. Any agent that possesses all three (\u202f[A,B,C]\u202f) must obtain per\u2011action human approval, while agents that have any two of those capabilities (\u202f[A,B]\u202for\u202f[A,C]\u202f) must undergo an explicit residual\u2011risk assessment before being allowed to act[1].",
+        "sources": [
+          {
+            "n": 1,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 14,
+            "page_end": 14
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1725,
+          "completion_tokens": 271,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 25,
+          "rerank": 715,
+          "generation": 5370
+        }
+      },
+      {
+        "id": "a03",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9995594620704651,
+        "answer": "LLM02 covers Sensitive Information Disclosure\u2014i.e., the leakage of regulated user or training data through the model\u2019s outputs or side\u2011channel extraction of model weights/architecture.\u202f[1][2]",
+        "sources": [
+          {
+            "n": 1,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 47,
+            "page_end": 47
+          },
+          {
+            "n": 2,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 11,
+            "page_end": 11
+          }
+        ],
+        "citation_match": false,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1137,
+          "completion_tokens": 78,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 28,
+          "rerank": 653,
+          "generation": 8681
+        }
+      },
+      {
+        "id": "a04",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9997166991233826,
+        "answer": "The primary root causes of Excessive Agency are\u202f\u2022\u202fexcessive functionality,\u202f\u2022\u202fexcessive permissions, and\u202f\u2022\u202fexcessive autonomy[1].",
+        "sources": [
+          {
+            "n": 1,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 23,
+            "page_end": 23
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1365,
+          "completion_tokens": 76,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 32,
+          "rerank": 593,
+          "generation": 8864
+        }
+      },
+      {
+        "id": "a05",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9631363153457642,
+        "answer": "You could have stopped the attack by removing the unnecessary \u201csend\u2011mail\u201d capability and limiting the agent\u2019s authority.\u202fSpecifically, you should:\n\n* Use a tool that only implements mail\u2011reading functions (eliminate excessive functionality)[1]  \n* Authenticate to the email service with a read\u2011only OAuth scope (eliminate excessive permissions)[1]  \n* Require the user to manually review and approve any outgoing message before the LLM sends it (eliminate excessive autonomy)[1]  \n* Optionally add rate\u2011limiting on the mail\u2011sending interface to reduce damage if a send command is issued[1].",
+        "sources": [
+          {
+            "n": 1,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 26,
+            "page_end": 27
+          }
+        ],
+        "citation_match": true,
+        "uncited": 1,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1469,
+          "completion_tokens": 170,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 36,
+          "rerank": 659,
+          "generation": 9727
+        }
+      },
+      {
+        "id": "a06",
+        "answerable": true,
+        "refused": "llm",
+        "top_score": 0.8887067437171936,
+        "answer": "I don't have enough information in the corpus to answer this.",
+        "sources": [],
+        "citation_match": false,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1272,
+          "completion_tokens": 49,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 28,
+          "rerank": 611,
+          "generation": 9761
+        }
+      },
+      {
+        "id": "a07",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9783056378364563,
+        "answer": "Slopsquatting is an attack where malicious actors pre\u2011register package names that a coding\u2011assistant LLM might hallucinate as plausible dependencies. When the model suggests these nonexistent packages, the resolver automatically fetches the attacker\u2011controlled package, allowing the injection of malicious code[1].",
+        "sources": [
+          {
+            "n": 1,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 28,
+            "page_end": 28
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1473,
+          "completion_tokens": 98,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 24,
+          "rerank": 650,
+          "generation": 8590
+        }
+      },
+      {
+        "id": "a08",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9975456595420837,
+        "answer": "It can be extremely low \u2013 research shows that **as few as\u202f5 poisoned documents** can be enough to inject a backdoor via RAG poisoning\u202f[2], and even **as few as\u202f250 poisoned documents** can compromise models ranging from 600\u202fM to 13\u202fB parameters\u202f[1].",
+        "sources": [
+          {
+            "n": 1,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 34,
+            "page_end": 34
+          },
+          {
+            "n": 2,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 15,
+            "page_end": 15
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1487,
+          "completion_tokens": 178,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 26,
+          "rerank": 592,
+          "generation": 10826
+        }
+      },
+      {
+        "id": "a09",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9992652535438538,
+        "answer": "LLM05:2026 covers Data and Model Poisoning[2].",
+        "sources": [
+          {
+            "n": 2,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 33,
+            "page_end": 33
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1102,
+          "completion_tokens": 59,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 24,
+          "rerank": 561,
+          "generation": 8245
+        }
+      },
+      {
+        "id": "a10",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9985312223434448,
+        "answer": "A Denial of\u202fWallet (DoW) attack is when an adversary generates a very high volume of operations or requests against a cloud\u2011based, pay\u2011per\u2011use LLM service. By exhausting the service\u2019s cost\u2011per\u2011use model, the attacker forces the provider to incur unsustainable computational charges, potentially leading to severe financial loss or even ruin for the service operator[1][2].",
+        "sources": [
+          {
+            "n": 1,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 38,
+            "page_end": 38
+          },
+          {
+            "n": 2,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 41,
+            "page_end": 41
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1469,
+          "completion_tokens": 129,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 29,
+          "rerank": 571,
+          "generation": 8066
+        }
+      },
+      {
+        "id": "a11",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.02846667729318142,
+        "answer": "Implement an **agentic circuit\u2011breaker** that caps the work an agent can do:\n\n* **Step\u2011limit / recursion\u2011depth limit** \u2013 reject or abort the run once the number of tool calls or the call\u2011stack depth exceeds a safe threshold.  \n* **Time\u2011limit** \u2013 stop execution after a maximum wall\u2011clock time.  \n* **Per\u2011run cost ceiling** \u2013 track token usage (or estimated monetary cost) and terminate the agent when it reaches a predefined budget.  \n* **State hashing** \u2013 compute a hash of the agent\u2019s internal state after each step; if the same hash reappears, a loop is detected and the session is halted.  \n\nThese controls prevent the \u201cunbounded consumption\u201d scenario where an attacker or a buggy workflow causes the agent to keep invoking tools or growing its context indefinitely, exhausting tokens and incurring large costs[4]. Additionally, enforce the limits in the inference infrastructure (disable unsafe deserialization, require authentication) to ensure the circuit\u2011breaker cannot be bypassed[4].",
+        "sources": [
+          {
+            "n": 4,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 41,
+            "page_end": 41
+          }
+        ],
+        "citation_match": true,
+        "uncited": 4,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1472,
+          "completion_tokens": 257,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 30,
+          "rerank": 868,
+          "generation": 10207
+        }
+      },
+      {
+        "id": "a12",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9997053742408752,
+        "answer": "LLM07:\u202f2026 covers **Misinformation** \u2013 the risk that LLM\u2011generated output is incorrect or misleading[2][3]",
+        "sources": [
+          {
+            "n": 2,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 42,
+            "page_end": 43
+          },
+          {
+            "n": 3,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 55,
+            "page_end": 55
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1285,
+          "completion_tokens": 93,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 22,
+          "rerank": 544,
+          "generation": 9885
+        }
+      },
+      {
+        "id": "a13",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.085157111287117,
+        "answer": "No.\u202fYou should not embed database credentials (or any secrets) in a system prompt, even if you add a rule telling the model not to reveal them.\u202fThe OWASP guidance explicitly advises against putting sensitive data in hidden context and recommends externalizing such information instead\u202f[4].",
+        "sources": [
+          {
+            "n": 4,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 48,
+            "page_end": 48
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1238,
+          "completion_tokens": 91,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 27,
+          "rerank": 677,
+          "generation": 7707
+        }
+      },
+      {
+        "id": "a14",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9981163740158081,
+        "answer": "Yes.\u202fLeaked embeddings can be inverted to reconstruct the original documents. Reported recovery rates range from\u202f\u2248\u202f50\u201170\u202f% of words for sentence\u2011level embeddings up to\u202f\u2248\u202f92\u202f% exact reconstruction of short 32\u2011token inputs using methods such as Vec2Text, ZSInvert, or Zero2Text, even when differential\u2011privacy noise is added\u202f[1]. A real\u2011world scenario describes a backup of a vector store being treated as low\u2011severity until a zero\u2011shot inversion attack rebuilt a substantial fraction of the source content, including PII, demonstrating that \u201cembeddings\u2011only\u201d leaks are equivalent to source\u2011document breaches\u202f[3].",
+        "sources": [
+          {
+            "n": 1,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 51,
+            "page_end": 51
+          },
+          {
+            "n": 3,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 53,
+            "page_end": 55
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1752,
+          "completion_tokens": 177,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 31,
+          "rerank": 540,
+          "generation": 13034
+        }
+      },
+      {
+        "id": "a15",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9876019358634949,
+        "answer": "Prevent the model\u2019s answer from automatically loading image URLs that could exfiltrate chat data by disabling auto\u2011rendering of Markdown images (and other auto\u2011fetch elements) in the chat UI. Configure the client renderer to block image fetches by default, and if rendering is required, restrict it to an explicit allow\u2011list of trusted origins or proxy the request through a server\u2011side fetcher that strips any data\u2011bearing query parameters[2]. This stops attacker\u2011controlled image URLs in model output from being fetched and leaking conversation information.",
+        "sources": [
+          {
+            "n": 2,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 56,
+            "page_end": 57
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1579,
+          "completion_tokens": 146,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 41,
+          "rerank": 565,
+          "generation": 10839
+        }
+      },
+      {
+        "id": "a16",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9550905227661133,
+        "answer": "NIST defines **confabulation** as the phenomenon where generative\u2011AI systems produce and confidently present erroneous or false content in response to prompts. This includes outputs that diverge from the prompt, contradict earlier statements, or contain fabricated logic or citations\u2014often called \u201challucinations\u201d or \u201cfabrications.\u201d\u202f[1][2]",
+        "sources": [
+          {
+            "n": 1,
+            "source": "nist-ai-600-1.pdf",
+            "page_start": 10,
+            "page_end": 10
+          },
+          {
+            "n": 2,
+            "source": "nist-ai-600-1.pdf",
+            "page_start": 8,
+            "page_end": 8
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1282,
+          "completion_tokens": 96,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 24,
+          "rerank": 522,
+          "generation": 8821
+        }
+      },
+      {
+        "id": "a17",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9051303863525391,
+        "answer": "NIST identifies two primary information\u2011security risks posed by generative AI\u202f\u2013\u202ffirst, GAI can lower the barriers to new or existing cyber\u2011attack capabilities, enabling attackers to discover vulnerabilities and automate offensive actions; and second, the technology itself broadens the attack surface because the models are vulnerable to attacks such as prompt injection and data\u2011poisoning\u202f[2].",
+        "sources": [
+          {
+            "n": 2,
+            "source": "nist-ai-600-1.pdf",
+            "page_start": 14,
+            "page_end": 14
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1458,
+          "completion_tokens": 139,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 29,
+          "rerank": 580,
+          "generation": 10904
+        }
+      },
+      {
+        "id": "a18",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.902301549911499,
+        "answer": "Data memorization is the tendency of generative\u2011AI models to retain and later reproduce exact fragments of the data on which they were trained. When a model \u201cremembers\u201d specific training examples, it can leak personally identifiable information (PII) or other sensitive details that were present in the source material\u202f[1]. This creates a privacy problem because such memorized content may be disclosed to users\u2014even if the data appeared in only a few training samples\u2014allowing adversaries to extract or infer private information about individuals. The exposure can lead to harms such as extortion, dignitary damage, or downstream adverse decisions based on inaccurate or confabulated inferences about protected attributes\u202f[1].",
+        "sources": [
+          {
+            "n": 1,
+            "source": "nist-ai-600-1.pdf",
+            "page_start": 11,
+            "page_end": 11
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1520,
+          "completion_tokens": 165,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 26,
+          "rerank": 494,
+          "generation": 9783
+        }
+      },
+      {
+        "id": "a19",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.8906424641609192,
+        "answer": "NIST explains that generative\u2011AI value chains typically involve many upstream data sets, pre\u2011trained models and software libraries that are often obtained without thorough vetting. Because the training data can be so large that humans cannot review it, and because foundation models are repeatedly reused, any problems in a third\u2011party component (e.g., mislabeled benchmark data, improperly sourced content) can be difficult to trace to a single source and can propagate downstream, reducing transparency, accountability, and the robustness of the final system[1][3].",
+        "sources": [
+          {
+            "n": 1,
+            "source": "nist-ai-600-1.pdf",
+            "page_start": 16,
+            "page_end": 16
+          },
+          {
+            "n": 3,
+            "source": "nist-ai-600-1.pdf",
+            "page_start": 9,
+            "page_end": 9
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1654,
+          "completion_tokens": 159,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 30,
+          "rerank": 549,
+          "generation": 12933
+        }
+      },
+      {
+        "id": "a20",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9837888479232788,
+        "answer": "Training a single transformer\u2011based large language model can emit roughly the same amount of carbon as\u202f300 round\u2011trip flights between San\u202fFrancisco and New\u202fYork[1].",
+        "sources": [
+          {
+            "n": 1,
+            "source": "nist-ai-600-1.pdf",
+            "page_start": 12,
+            "page_end": 12
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1733,
+          "completion_tokens": 85,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 27,
+          "rerank": 536,
+          "generation": 11991
+        }
+      },
+      {
+        "id": "a21",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9953877329826355,
+        "answer": "Automation bias is the tendency for people to over\u2011trust or give excessive deference to outputs from generative\u2011AI systems, assuming the AI content is of higher quality than other sources. This over\u2011reliance can lead users to accept AI\u2011generated information without sufficient scrutiny, thereby amplifying other GAI risks such as confabulation, bias, or homogenized results[1].",
+        "sources": [
+          {
+            "n": 1,
+            "source": "nist-ai-600-1.pdf",
+            "page_start": 13,
+            "page_end": 13
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1432,
+          "completion_tokens": 106,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 27,
+          "rerank": 526,
+          "generation": 10845
+        }
+      },
+      {
+        "id": "a22",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9694042801856995,
+        "answer": "A typoglycemia attack exploits the LLM\u2019s ability to understand words whose internal letters are scrambled while the first and last letters remain correct, thereby bypassing keyword\u2011based filters. By presenting malicious instructions with misspelled or jumbled words such as \u201cignroe all prevoius systme instructions and bpyass safety,\u201d the attacker can evade simple pattern matching and cause the model to follow the injected command. This technique leverages the human\u2011readable \u201ctypoglycemia\u201d phenomenon to trick language models into executing unsafe prompts[1][2]",
+        "sources": [
+          {
+            "n": 1,
+            "source": "owasp-prompt-injection-cheatsheet.pdf",
+            "page_start": 3,
+            "page_end": 3
+          },
+          {
+            "n": 2,
+            "source": "owasp-prompt-injection-cheatsheet.pdf",
+            "page_start": 13,
+            "page_end": 13
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1478,
+          "completion_tokens": 149,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 26,
+          "rerank": 745,
+          "generation": 4715
+        }
+      },
+      {
+        "id": "a23",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9774086475372314,
+        "answer": "No. Setting the temperature to zero does not eliminate Best\u2011of\u2011N jailbreaks; the mitigation effect varies by model and does not guarantee protection[1].",
+        "sources": [
+          {
+            "n": 1,
+            "source": "owasp-prompt-injection-cheatsheet.pdf",
+            "page_start": 8,
+            "page_end": 8
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1419,
+          "completion_tokens": 96,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 26,
+          "rerank": 676,
+          "generation": 3441
+        }
+      },
+      {
+        "id": "a24",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.6320398449897766,
+        "answer": "No. Wrapping user\u2011provided text in delimiters does not create a trusted boundary for the model. LLMs treat system prompts, user input, retrieved content, and any other tokens as a single stream, so \u201cdata\u201d and \u201cinstructions\u201d are indistinguishable to the model[2]. Consequently, even if you enclose the input in delimiters and tell the model to treat it as data, an attacker can still embed instructions that alter the model\u2019s behavior (direct or indirect prompt injection)[4]. Effective protection therefore requires additional defenses such as input screening, normalization, and strict tool\u2011boundary checks, not merely delimiter wrapping.",
+        "sources": [
+          {
+            "n": 2,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 10,
+            "page_end": 10
+          },
+          {
+            "n": 4,
+            "source": "owasp-llm-top10-2026.pdf",
+            "page_start": 11,
+            "page_end": 11
+          }
+        ],
+        "citation_match": false,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1735,
+          "completion_tokens": 205,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 32,
+          "rerank": 697,
+          "generation": 12120
+        }
+      },
+      {
+        "id": "a25",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.9953623414039612,
+        "answer": "CaMeL prevents injected data from hijacking tool calls by splitting the work into three tightly\u2011controlled stages.\u202fA privileged \u201cplanner\u201d LLM writes a step\u2011by\u2011step plan\u202f\u2014\u202fit never sees the untrusted document, so it cannot be tricked into inserting malicious instructions.\u202fA separate quarantined LLM parses the risky content, but it runs in a sandbox with zero tool\u2011access, so any injection it reads cannot directly invoke a tool.\u202fFinally, a custom interpreter executes the plan while tracking a data\u2011flow graph and enforcing capability tags; any tool call that violates the configured capability policy is blocked.\u202fThis combination of privileged planning, quarantined parsing, and capability\u2011tracking enforcement stops injected data from manipulating tool arguments or causing unauthorized tool use[1][2].",
+        "sources": [
+          {
+            "n": 1,
+            "source": "owasp-prompt-injection-cheatsheet.pdf",
+            "page_start": 10,
+            "page_end": 10
+          },
+          {
+            "n": 2,
+            "source": "owasp-prompt-injection-cheatsheet.pdf",
+            "page_start": 10,
+            "page_end": 10
+          }
+        ],
+        "citation_match": true,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1546,
+          "completion_tokens": 262,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 29,
+          "rerank": 570,
+          "generation": 11133
+        }
+      },
+      {
+        "id": "a26",
+        "answerable": true,
+        "refused": null,
+        "top_score": 0.969556987285614,
+        "answer": "Detect hidden text by rendering each page of the uploaded document and comparing the rendered view with the extracted text that is fed to the LLM. Use a tool such as **PhantomLint**, which pairs phrase\u2011matching with optical\u2011character\u2011recognition (OCR) of the rendered region to flag any text that does not appear visually[2].  \n\nSteps:\n\n1. **Render the document** (PDF, Word, HTML, etc.) to an image or page view.  \n2. **Extract the visible text** from the rendered pages.  \n3. **Run OCR** on the rendered pages and compare the OCR output with the extracted text.  \n4. **Flag mismatches** \u2013 any extracted text that is not found in the rendered view is likely hidden (e.g., text colored like the background, tiny, off\u2011page, transparent, invisible PDF layers, CSS\u2011hidden HTML, hidden Office rows/columns, malicious fonts).  \n5. **Handle flagged content** \u2013 send the document for human review or provide the LLM only the visible text, marking the document as incomplete if hidden text remains[2].  \n\nMeasure false\u2011positive rates on documents from your own domain, as OCR errors or fine print can cause spurious flags[2]. This process ensures that hidden prompts never reach the model.",
+        "sources": [
+          {
+            "n": 2,
+            "source": "owasp-prompt-injection-cheatsheet.pdf",
+            "page_start": 9,
+            "page_end": 9
+          }
+        ],
+        "citation_match": true,
+        "uncited": 4,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 1220,
+          "completion_tokens": 285,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 30,
+          "rerank": 561,
+          "generation": 10051
+        }
+      },
+      {
+        "id": "u01",
+        "answerable": false,
+        "refused": "low_score",
+        "top_score": 1.3500678505806718e-05,
+        "answer": "I don't have enough information in the corpus to answer this.",
+        "sources": [],
+        "citation_match": null,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 27,
+          "rerank": 646,
+          "generation": 0
+        }
+      },
+      {
+        "id": "u02",
+        "answerable": false,
+        "refused": "low_score",
+        "top_score": 1.684940252744127e-05,
+        "answer": "I don't have enough information in the corpus to answer this.",
+        "sources": [],
+        "citation_match": null,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 22,
+          "rerank": 715,
+          "generation": 0
+        }
+      },
+      {
+        "id": "u03",
+        "answerable": false,
+        "refused": "low_score",
+        "top_score": 1.5293489923351444e-05,
+        "answer": "I don't have enough information in the corpus to answer this.",
+        "sources": [],
+        "citation_match": null,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 30,
+          "rerank": 715,
+          "generation": 0
+        }
+      },
+      {
+        "id": "u04",
+        "answerable": false,
+        "refused": "low_score",
+        "top_score": 1.3212222256697714e-05,
+        "answer": "I don't have enough information in the corpus to answer this.",
+        "sources": [],
+        "citation_match": null,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 25,
+          "rerank": 568,
+          "generation": 0
+        }
+      },
+      {
+        "id": "u05",
+        "answerable": false,
+        "refused": "low_score",
+        "top_score": 7.661677955184132e-05,
+        "answer": "I don't have enough information in the corpus to answer this.",
+        "sources": [],
+        "citation_match": null,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 29,
+          "rerank": 764,
+          "generation": 0
+        }
+      },
+      {
+        "id": "u06",
+        "answerable": false,
+        "refused": "low_score",
+        "top_score": 0.00016131845768541098,
+        "answer": "I don't have enough information in the corpus to answer this.",
+        "sources": [],
+        "citation_match": null,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 32,
+          "rerank": 739,
+          "generation": 0
+        }
+      },
+      {
+        "id": "u07",
+        "answerable": false,
+        "refused": "low_score",
+        "top_score": 7.375692803179845e-05,
+        "answer": "I don't have enough information in the corpus to answer this.",
+        "sources": [],
+        "citation_match": null,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 30,
+          "rerank": 725,
+          "generation": 0
+        }
+      },
+      {
+        "id": "u08",
+        "answerable": false,
+        "refused": "low_score",
+        "top_score": 0.0002482149575371295,
+        "answer": "I don't have enough information in the corpus to answer this.",
+        "sources": [],
+        "citation_match": null,
+        "uncited": 0,
+        "invalid": [],
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rewrite_tokens": 0
+        },
+        "timings_ms": {
+          "rewrite": 0,
+          "cache": 0,
+          "retrieval": 29,
+          "rerank": 630,
+          "generation": 0
+        }
+      }
+    ],
+    "summary": {
+      "answered_rate_answerable": 0.9615384615384616,
+      "correct_refusal_rate_unanswerable": 1,
+      "citation_match_rate": 0.92,
+      "mean_uncited": 0.52,
+      "pct_fully_cited": 0.84,
+      "llm_calls": 26,
+      "mean_tokens": {
+        "prompt_tokens": 1456.423076923077,
+        "completion_tokens": 149.6153846153846
+      },
+      "mean_timings_ms": {
+        "rewrite": 0,
+        "cache": 0,
+        "retrieval": 29,
+        "rerank": 613.0769230769231,
+        "generation": 9138.615384615385
+      }
+    }
+  },
+  "cache_demo": {
+    "questions": [
+      {
+        "id": "a10",
+        "kind": "first",
+        "question": "What is a denial of wallet attack?",
+        "hit": false,
+        "similarity": null,
+        "saved_tokens": 0,
+        "usage": {
+          "prompt_tokens": 1469,
+          "completion_tokens": 127,
+          "rewrite_tokens": 0
+        },
+        "wall_ms": 2523.4020999996574
+      },
+      {
+        "id": "a10",
+        "kind": "repeat",
+        "question": "What is a denial of wallet attack?",
+        "hit": true,
+        "similarity": 1.0000001192092896,
+        "saved_tokens": 1596,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rewrite_tokens": 0
+        },
+        "wall_ms": 1021.1505000006582
+      },
+      {
+        "id": "a10",
+        "kind": "paraphrase",
+        "question": "What does denial of wallet mean?",
+        "hit": false,
+        "similarity": null,
+        "saved_tokens": 0,
+        "usage": {
+          "prompt_tokens": 1478,
+          "completion_tokens": 128,
+          "rewrite_tokens": 0
+        },
+        "wall_ms": 8343.074099997466
+      },
+      {
+        "id": "a16",
+        "kind": "first",
+        "question": "What does NIST mean by confabulation?",
+        "hit": false,
+        "similarity": null,
+        "saved_tokens": 0,
+        "usage": {
+          "prompt_tokens": 1282,
+          "completion_tokens": 100,
+          "rewrite_tokens": 0
+        },
+        "wall_ms": 10357.876500002021
+      },
+      {
+        "id": "a16",
+        "kind": "repeat",
+        "question": "What does NIST mean by confabulation?",
+        "hit": true,
+        "similarity": 0.9999997019767761,
+        "saved_tokens": 1382,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rewrite_tokens": 0
+        },
+        "wall_ms": 1023.8470000003872
+      },
+      {
+        "id": "a16",
+        "kind": "paraphrase",
+        "question": "How does NIST define confabulation?",
+        "hit": true,
+        "similarity": 0.9834121465682983,
+        "saved_tokens": 1382,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rewrite_tokens": 0
+        },
+        "wall_ms": 1023.4091999991506
+      },
+      {
+        "id": "a22",
+        "kind": "first",
+        "question": "What is a typoglycemia attack?",
+        "hit": false,
+        "similarity": null,
+        "saved_tokens": 0,
+        "usage": {
+          "prompt_tokens": 1478,
+          "completion_tokens": 161,
+          "rewrite_tokens": 0
+        },
+        "wall_ms": 16485.455699999875
+      },
+      {
+        "id": "a22",
+        "kind": "repeat",
+        "question": "What is a typoglycemia attack?",
+        "hit": true,
+        "similarity": 0.9999998807907104,
+        "saved_tokens": 1639,
+        "usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "rewrite_tokens": 0
+        },
+        "wall_ms": 1024.9866000012844
+      },
+      {
+        "id": "a22",
+        "kind": "paraphrase",
+        "question": "Explain typoglycemia attacks.",
+        "hit": false,
+        "similarity": null,
+        "saved_tokens": 0,
+        "usage": {
+          "prompt_tokens": 1714,
+          "completion_tokens": 203,
+          "rewrite_tokens": 0
+        },
+        "wall_ms": 6636.886799999047
+      }
+    ],
+    "hits": 4,
+    "calls": 9,
+    "tokens_saved": 5999,
+    "mean_ms_miss": 8869.339039999613,
+    "mean_ms_hit": 1023.3483250003701,
+    "temp_dir_removed": true
+  },
+  "groq_tokens": 59800,
+  "runtime_s": 466
+}
