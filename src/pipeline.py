@@ -67,7 +67,10 @@ def ask(question, history=()):
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")  # Windows console defaults to cp1252
-    r = ask(" ".join(sys.argv[1:]))
+    try:
+        r = ask(" ".join(sys.argv[1:]))
+    except RuntimeError as e:  # e.g. missing GROQ_API_KEY: one clear line instead of a traceback
+        sys.exit(f"Error: {e}")
     print(r["answer"])
     if r["cached"]:
         print(f"\n⚡ from cache (similarity {r['cached']['similarity']:.2f}, "
