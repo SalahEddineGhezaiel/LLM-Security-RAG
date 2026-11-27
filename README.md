@@ -108,7 +108,7 @@ On macOS or Linux, use `.venv/bin/python` and `cp` instead.
 | Command | What it does |
 |---|---|
 | `python -m src.ingest` | Builds the index in `storage/index` (run it once, and again after changing documents or chunking) |
-| `python -m streamlit run app.py` | Chat UI. Turn on **Diagnostic mode** in the sidebar to see retrieved chunks, scores, per-stage timings, tokens and the pipeline switches |
+| `python -m streamlit run app.py` | Chat UI. Turn on **Diagnostic mode** in the sidebar to see the ingestion results (documents, vector count, raw vs cleaned text, chunks with metadata), retrieved chunks, scores, per-stage timings, tokens and the pipeline switches |
 | `python -m src.pipeline "your question"` | The same pipeline from the terminal |
 | `python -m pytest -q` | Unit tests (no network, no model download) |
 | `python -m eval.run_eval --no-llm` | Retrieval ablation and cache study, with no API calls |

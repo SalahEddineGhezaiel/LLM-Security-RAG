@@ -9,7 +9,7 @@ EXAMPLES = ["What is LLM01 prompt injection and how do I mitigate it?",
             "How can attackers poison a RAG knowledge base?",
             "What does NIST mean by confabulation?"]
 
-st.set_page_config(page_title="LLM Security RAG", page_icon="🛡️")
+st.set_page_config(page_title="LLM Security RAG", page_icon="🛡️", layout="wide")  # wide: diagnostics tables need room
 st.title("🛡️ LLM Security Assistant")
 st.caption("Answers from the OWASP Top 10 for LLM Applications 2026, NIST AI 600-1 and the OWASP Prompt Injection "
            "Cheat Sheet — with page-level sources.")
@@ -36,6 +36,50 @@ with st.sidebar:
         config.USE_RERANK = st.toggle("Cross-encoder relevance gate", value=config.USE_RERANK, key="use_rerank")
         config.RERANK_REORDER = st.toggle("Reorder by cross-encoder", value=config.RERANK_REORDER, key="rerank_reorder")
         config.USE_CACHE = st.toggle("Semantic cache", value=config.USE_CACHE, key="use_cache")
+
+
+@st.cache_data
+def raw_and_clean(name):
+    from src.ingest import clean_pages, load_pages
+    _, first, last = config.DOCS[name]
+    raw, _ = load_pages(config.RAW_DIR / name, first, last)
+    return raw, clean_pages(raw)  # cleaned per document: header detection needs all its pages
+
+
+def show_corpus():
+    """Ingestion results (steps 1-5), read back from the built index."""
+    from collections import Counter
+
+    from src.retrieve import _collection, _corpus
+    c = _corpus()
+    children = Counter(m["source"] for m in c["metas"])
+    parents = Counter((m["source"], m["parent_id"]) for m in c["metas"])
+    with st.expander("Corpus & index (ingestion results)"):
+        st.markdown("**Documents loaded**")
+        st.dataframe([{"file": f, "pages ingested": f"{a}–{b} ({b - a + 1} p.)",
+                       "parent chunks": sum(1 for s, _ in parents if s == f), "child chunks": children[f]}
+                      for f, (_, a, b) in config.DOCS.items()], hide_index=True)
+        cols = st.columns(4)
+        cols[0].metric("Vectors indexed", _collection().count())
+        cols[1].metric("Dimension", c["emb"].shape[1])
+        cols[2].metric("Metric", _collection().metadata.get("hnsw:space", "l2"))
+        cols[3].metric("Store", "Chroma")
+        st.caption(f"Embedding model: {config.EMBED_MODEL} · child {config.CHILD_CHARS} chars, overlap "
+                   f"{config.CHILD_OVERLAP} · parent {config.PARENT_CHARS} chars")
+        name = st.selectbox("Document", list(config.DOCS), key="corpus_doc")
+        _, first, last = config.DOCS[name]
+        page = st.number_input("Page", first, last, first, key="corpus_page")
+        raw, clean = raw_and_clean(name)
+        left, right = st.columns(2)
+        left.markdown("**Raw extracted text**")
+        left.text(raw[page - first][:1200])
+        right.markdown("**After preprocessing**")
+        right.text(clean[page - first][:1200])
+        st.markdown("**First child chunks on this page, with their metadata**")
+        rows = [{"id": cid, "text": t, **m} for cid, t, m in zip(c["ids"], c["texts"], c["metas"])
+                if m["source"] == name and m["page_start"] <= page <= m["page_end"]]
+        for col, row in zip(st.columns(2), rows[:2]):
+            col.json(row)
 
 
 def pages(chunk):
@@ -92,6 +136,9 @@ def show_answer(turn):
     if diagnostic:
         show_diagnostics(r)
 
+
+if diagnostic:
+    show_corpus()
 
 for turn in history:
     st.chat_message("user").markdown(turn["question"])
