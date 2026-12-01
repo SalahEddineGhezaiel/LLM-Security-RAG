@@ -2,7 +2,7 @@
 import streamlit as st
 
 from src import config
-from src.generate import source_label
+from src.generate import env_key, source_label
 from src.pipeline import ask, min_score
 
 EXAMPLES = ["What is LLM01 prompt injection and how do I mitigate it?",
@@ -15,8 +15,11 @@ st.caption("Answers from the OWASP Top 10 for LLM Applications 2026, NIST AI 600
            "Cheat Sheet — with page-level sources.")
 
 
-@st.cache_resource(show_spinner="Loading the embedding model and index…")
+@st.cache_resource(show_spinner="Loading the models and index (a fresh deploy builds the index first, ~2 min)…")
 def warm_up():
+    if not (config.INDEX_DIR / "manifest.json").exists():  # fresh deploy: storage/ is not in git
+        from src.ingest import main
+        main()
     from src.retrieve import retrieve
     retrieve("warm up")
 
@@ -28,6 +31,12 @@ history = st.session_state.history
 with st.sidebar:
     st.subheader("About the corpus")
     st.markdown("\n".join(f"- {title} — pages {first}–{last}" for title, first, last in config.DOCS.values()))
+    # a .env key (local run) is used as is; a deploy without one asks each visitor for their own
+    api_key = None if env_key() else st.text_input(
+        "Your Groq API key", type="password", help="Free at console.groq.com. Used for this session only, never stored.")
+    has_key = bool(env_key() or api_key)
+    if not has_key:
+        st.info("Paste a Groq API key to ask questions.")
     diagnostic = st.toggle("Diagnostic mode")
     if diagnostic:
         st.subheader("Pipeline switches")
@@ -151,10 +160,10 @@ if not history:
     with examples.container():
         st.caption("Try an example:")
         for q in EXAMPLES:  # stacked, not in columns: full questions stay readable in narrow windows
-            if st.button(q):
+            if st.button(q, disabled=not has_key):
                 clicked = q
 
-question = st.chat_input("Ask about LLM application security…") or clicked
+question = st.chat_input("Ask about LLM application security…", disabled=not has_key) or clicked
 if question:
     examples.empty()
     st.chat_message("user").markdown(question)
@@ -162,7 +171,7 @@ if question:
         with st.spinner("Searching the corpus…"):
             try:
                 past = [{"question": t["question"], "answer": t["result"]["answer"]} for t in history if t["result"]]
-                turn = {"question": question, "result": ask(question, history=past), "error": None}
+                turn = {"question": question, "result": ask(question, history=past, api_key=api_key), "error": None}
             except Exception as e:  # Groq rate limit, network, missing key: show it, don't crash the app
                 turn = {"question": question, "result": None, "error": str(e)}
         history.append(turn)

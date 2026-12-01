@@ -95,7 +95,7 @@ def no_cache(monkeypatch):
     monkeypatch.setattr(pipeline.config, "USE_CACHE", False)  # tests that cover the cache turn it back on
 
 
-def _no_call(*args):
+def _no_call(*args, **kwargs):
     raise AssertionError("must not be called")
 
 
@@ -105,7 +105,7 @@ def _scored(pid, score):
 
 def test_ask_refuses_low_score_without_calling_llm(monkeypatch):
     monkeypatch.setattr(pipeline, "retrieve", lambda q: ([_scored("A", 0.4)], [_hit("a1", "A", 0.4)], TIMINGS))
-    monkeypatch.setattr(pipeline, "generate", lambda m: (_ for _ in ()).throw(AssertionError("LLM called")))
+    monkeypatch.setattr(pipeline, "generate", lambda m, **_: (_ for _ in ()).throw(AssertionError("LLM called")))
     monkeypatch.setattr(pipeline.config, "MIN_RERANK_SCORE", 0.5)
     monkeypatch.setattr(pipeline.config, "MIN_RETRIEVAL_SCORE", 0.5)
     r = pipeline.ask("What is the capital of France?")
@@ -116,7 +116,7 @@ def test_ask_refuses_low_score_without_calling_llm(monkeypatch):
 
 def test_ask_threshold_follows_rerank_switch(monkeypatch):
     monkeypatch.setattr(pipeline, "retrieve", lambda q: ([_scored("A", 0.5)], [_hit("a1", "A", 0.5)], TIMINGS))
-    monkeypatch.setattr(pipeline, "generate", lambda m: {"text": "Answer [1].", "prompt_tokens": 1, "completion_tokens": 1})
+    monkeypatch.setattr(pipeline, "generate", lambda m, **_: {"text": "Answer [1].", "prompt_tokens": 1, "completion_tokens": 1})
     monkeypatch.setattr(pipeline.config, "MIN_RERANK_SCORE", 0.3)
     monkeypatch.setattr(pipeline.config, "MIN_RETRIEVAL_SCORE", 0.65)
     monkeypatch.setattr(pipeline.config, "USE_RERANK", True)
@@ -127,7 +127,7 @@ def test_ask_threshold_follows_rerank_switch(monkeypatch):
 
 def test_ask_keeps_only_cited_sources_with_original_numbers(monkeypatch):
     monkeypatch.setattr(pipeline, "retrieve", lambda q: ([_scored("A", 0.8), _scored("B", 0.7)], [], TIMINGS))
-    monkeypatch.setattr(pipeline, "generate", lambda m: {
+    monkeypatch.setattr(pipeline, "generate", lambda m, **_: {
         "text": "Answer [2].\n\nUncited claim that is long enough here.", "prompt_tokens": 1, "completion_tokens": 1})
     monkeypatch.setattr(pipeline.config, "MIN_RERANK_SCORE", 0.5)
     monkeypatch.setattr(pipeline.config, "MIN_RETRIEVAL_SCORE", 0.5)
@@ -145,10 +145,10 @@ def test_identifiers_keeps_tokens_with_digits():
 def test_ask_retrieves_and_generates_on_the_rewritten_question(monkeypatch):
     seen = {}
     history = [{"question": "What is excessive agency?", "answer": "An LLM given too much autonomy [1]."}]
-    monkeypatch.setattr(pipeline, "rewrite_question", lambda q, h: ("How to mitigate excessive agency?", 42))
+    monkeypatch.setattr(pipeline, "rewrite_question", lambda q, h, **_: ("How to mitigate excessive agency?", 42))
     monkeypatch.setattr(pipeline, "retrieve", lambda q: seen.setdefault("retrieve", q) and ([_scored("A", 0.9)], [], TIMINGS))
     monkeypatch.setattr(pipeline, "build_messages", lambda q, p: seen.setdefault("build", q) and [])
-    monkeypatch.setattr(pipeline, "generate", lambda m: {"text": "Limit tools [1].", "prompt_tokens": 1, "completion_tokens": 2})
+    monkeypatch.setattr(pipeline, "generate", lambda m, **_: {"text": "Limit tools [1].", "prompt_tokens": 1, "completion_tokens": 2})
     monkeypatch.setattr(pipeline.config, "MIN_RERANK_SCORE", 0.5)
     r = pipeline.ask("How do I mitigate it?", history)
     assert seen == {"retrieve": "How to mitigate excessive agency?", "build": "How to mitigate excessive agency?"}

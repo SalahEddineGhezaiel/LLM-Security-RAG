@@ -27,15 +27,23 @@ def build_messages(question, parents):
             {"role": "user", "content": f"Sources:\n{sources}\n\nQuestion: {question}"}]
 
 
-@lru_cache(maxsize=None)
-def _client():
+def env_key():
+    """The key from .env or the environment (local use, or a deploy whose owner set it); None if absent."""
     from dotenv import load_dotenv
-    from groq import Groq
 
     load_dotenv(config.ROOT / ".env")
-    if not os.environ.get("GROQ_API_KEY"):
+    return os.environ.get("GROQ_API_KEY") or None
+
+
+@lru_cache(maxsize=16)
+def _client(api_key=None):
+    """api_key: a visitor's own key (deployed app); None means the .env key."""
+    from groq import Groq
+
+    api_key = api_key or env_key()
+    if not api_key:
         raise RuntimeError("GROQ_API_KEY is not set: copy .env.example to .env and fill it in.")
-    return Groq()
+    return Groq(api_key=api_key)
 
 
 REWRITE_PROMPT = ("Rewrite the user's latest question as a single standalone question, resolving pronouns and "
@@ -43,13 +51,13 @@ REWRITE_PROMPT = ("Rewrite the user's latest question as a single standalone que
                   "Output only the question.")
 
 
-def rewrite_question(question, history):
+def rewrite_question(question, history, api_key=None):
     """(standalone question, tokens used). history: [{"question", "answer"}] oldest first; empty = no LLM call."""
     if not history:
         return question, 0
     turns = "\n\n".join(f"User: {t['question']}\nAssistant: {t['answer'][:500]}"  # gist is enough to resolve "it"
                         for t in history[-config.REWRITE_TURNS:])
-    resp = _client().chat.completions.create(
+    resp = _client(api_key).chat.completions.create(
         model=config.REWRITE_MODEL, temperature=0, reasoning_effort="low",
         messages=[{"role": "system", "content": REWRITE_PROMPT},
                   {"role": "user", "content": f"Conversation:\n{turns}\n\nLatest question: {question}"}])
@@ -57,8 +65,8 @@ def rewrite_question(question, history):
     return standalone or question, resp.usage.prompt_tokens + resp.usage.completion_tokens
 
 
-def generate(messages):
-    resp = _client().chat.completions.create(
+def generate(messages, api_key=None):
+    resp = _client(api_key).chat.completions.create(
         model=config.LLM_MODEL, temperature=config.LLM_TEMPERATURE,
         reasoning_effort=config.LLM_REASONING_EFFORT, messages=messages)
     return {"text": resp.choices[0].message.content.strip(),

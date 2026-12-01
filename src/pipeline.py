@@ -16,10 +16,11 @@ def min_score():
     return config.MIN_RERANK_SCORE if config.USE_RERANK else config.MIN_RETRIEVAL_SCORE
 
 
-def ask(question, history=()):
-    """history: previous turns [{"question", "answer"}], oldest first, used to make a follow-up standalone."""
+def ask(question, history=(), api_key=None):
+    """history: previous turns [{"question", "answer"}], oldest first, used to make a follow-up standalone.
+    api_key: a visitor's Groq key in the deployed app; None uses the .env key."""
     t0 = time.perf_counter()
-    standalone, rewrite_tokens = rewrite_question(question, list(history))
+    standalone, rewrite_tokens = rewrite_question(question, list(history), api_key=api_key)
     t1 = time.perf_counter()
     use_cache, vec, hit = config.USE_CACHE, None, None
     if use_cache:
@@ -46,7 +47,7 @@ def ask(question, history=()):
                 "usage": {"prompt_tokens": 0, "completion_tokens": 0, "rewrite_tokens": rewrite_tokens},
                 "timings_ms": {**timings, "generation": 0}}
     t0 = time.perf_counter()
-    out = generate(build_messages(standalone, parents))
+    out = generate(build_messages(standalone, parents), api_key=api_key)
     t1 = time.perf_counter()
     check = check_citations(out["text"], len(parents))
     refused = "llm" if check["text"].strip() == REFUSAL else None

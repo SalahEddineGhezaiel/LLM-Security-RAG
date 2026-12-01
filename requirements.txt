@@ -7,3 +7,5 @@ groq==1.7.0
 python-dotenv==1.2.4
 streamlit==1.67.0
 rank-bm25==0.2.2
+# Linux deploys (Streamlit Cloud): CPU-only PyTorch, Python 3.13. Windows/macOS keep the default PyPI torch.
+torch @ https://download.pytorch.org/whl/cpu/torch-2.15.0%2Bcpu-cp313-cp313-manylinux_2_28_x86_64.whl ; sys_platform == "linux"
