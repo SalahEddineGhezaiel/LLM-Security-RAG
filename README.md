@@ -114,6 +114,23 @@ On macOS or Linux, use `.venv/bin/python` and `cp` instead.
 | `python -m eval.run_eval --no-llm` | Retrieval ablation and cache study, with no API calls |
 | `python -m eval.run_eval` | Full evaluation, including LLM answers (~60k Groq tokens) |
 
+## Using the interface
+
+- **Chat:** type a question, or click one of the example questions shown on an empty chat. Follow-ups such as "how do I mitigate it?" work: the app shows "Searched as: …" with the rewritten question.
+- **Each answer** lists its cited sources (document, page, section). A blue box means the question is not covered by the documents. A yellow warning marks sentences without a citation. "From cache" means the answer was reused, and shows the tokens saved.
+- **Sidebar:** the documents and page ranges, session stats (questions, LLM calls skipped, cache hits, tokens used and saved) and a **Clear conversation** button.
+- **Diagnostic mode** (sidebar toggle) adds:
+  - a **Corpus & index** panel: documents, vector count and dimension, raw vs cleaned text for any page, and sample chunks with their metadata;
+  - a **Diagnostics** panel under each answer: time per step, tokens, and the retrieved chunks with their scores and which ones were sent to the LLM;
+  - four **pipeline switches**, to compare configurations live:
+
+| Switch | Default | Effect when changed |
+|---|---|---|
+| Hybrid search (BM25 + vectors) | On | Off: vector search only, weaker on IDs such as "LLM06" |
+| Cross-encoder relevance gate | On | Off: a cosine-similarity threshold decides when to refuse |
+| Reorder by cross-encoder | Off | On: the cross-encoder also sorts the results (measured worse) |
+| Semantic cache | On | Off: every question is answered fresh |
+
 ## Project layout
 
 ```
