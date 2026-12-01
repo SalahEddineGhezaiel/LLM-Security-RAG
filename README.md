@@ -1,5 +1,7 @@
 # LLM Security RAG
 
+**Live demo: [llm-security-rag.streamlit.app](https://llm-security-rag.streamlit.app)** (bring your own free [Groq API key](https://console.groq.com); the app may take a minute to wake up)
+
 A question-answering assistant for developers building LLM applications. It answers from the **OWASP Top 10 for LLM Applications 2026**, **NIST AI 600-1 (Generative AI Profile)** and the **OWASP Prompt Injection Prevention Cheat Sheet**. Every answer cites its page, and the assistant refuses questions that the corpus does not cover.
 
 It is built in plain Python (no LangChain chains), so each pipeline step can be read on its own. Every design choice was **measured** on a hand-written evaluation set, and choices that did not help were dropped.
